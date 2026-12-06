@@ -1,0 +1,2771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Golden Crust | Artisanal Homemade Bakery in Nashik</title>
+  <meta name="description" content="Freshly baked homemade buns, breads, puffs, cinnamon rolls, and biscuits by Sakshi in Gangapur Road, Nashik. No preservatives. Free delivery across Nashik." />
+  
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FDF8F2',
+            beige: '#F4ECE1',
+            sand: '#E8DAC8',
+            espresso: '#3E2723',
+            cocoa: '#5D4037',
+            caramel: '#B87A3D',
+            gold: '#D4A359',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- React, ReactDOM & Babel -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    body {
+      background-color: #FDF8F2;
+      color: #3E2723;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-image: radial-gradient(#D4A35922 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .font-serif {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F4ECE1;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C49A6C;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #9E7345;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useMemo } = React;
+
+    // --- ICONS (Inline SVGs for zero external icon dependency failures) ---
+    const Icon = ({ name, className = "w-5 h-5" }) => {
+      const icons = {
+        bag: <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}><path strokeLinecap="round" strokeLinejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" /></svg>,
+        menu: <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>,
+        close: <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>,
+        whatsapp: <svg className={className} fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>,
+        instagram: <svg className={className} fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>,
+        lock: <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>,
+        check: <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>,
+        truck: <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}><path strokeLinecap="round" strokeLinejoin="round" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z" /><path strokeLinecap="round" strokeLinejoin="round" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0" /></svg>,
+        sparkles: <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}><path strokeLinecap="round" strokeLinejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" /></svg>,
+        heart: <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}><path strokeLinecap="round" strokeLinejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" /></svg>,
+        trash: <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}><path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>,
+        edit: <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}><path strokeLinecap="round" strokeLinejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>,
+        plus: <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" /></svg>,
+        pin: <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}><path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>,
+      };
+      return icons[name] || null;
+    };
+
+    // --- DEFAULT BRAND CREST SVG ---
+    const BakeryLogo = ({ customLogo, size = "md" }) => {
+      const dims = size === "lg" ? "w-20 h-20" : size === "sm" ? "w-10 h-10" : "w-12 h-12";
+      if (customLogo) {
+        return (
+          <img
+            src={customLogo}
+            alt="The Golden Crust Logo"
+            className={`${dims} rounded-full object-cover border-2 border-gold shadow-sm bg-cream`}
+          />
+        );
+      }
+      return (
+        <div className={`${dims} rounded-full bg-espresso border-2 border-gold flex items-center justify-center shadow-sm flex-shrink-0`}>
+          <svg viewBox="0 0 64 64" className="w-3/4 h-3/4 text-gold" fill="none">
+            <circle cx="32" cy="32" r="28" stroke="currentColor" strokeWidth="1.5" strokeDasharray="3 3" />
+            <path d="M18 38C18 28 24 22 32 22C40 22 46 28 46 38H18Z" fill="currentColor" fillOpacity="0.2" stroke="currentColor" strokeWidth="2" />
+            <path d="M25 26C26 29 26 32 25 35M32 24C33 28 33 32 32 36M39 26C38 29 38 32 39 35" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+            <path d="M15 41H49" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+          </svg>
+        </div>
+      );
+    };
+
+    // --- EXACT PRODUCT CATALOGUE ---
+    const INITIAL_PRODUCTS = [
+      // Buns and Bread
+      {
+        id: 'sesame-bun',
+        name: 'Sesame Bun',
+        category: 'Buns and Bread',
+        price: 70,
+        unit: 'per piece',
+        status: 'Available',
+        featured: true,
+        description: 'Soft, pillowy homemade bun generously topped with toasted white sesame seeds. Baked fresh without preservatives.',
+        image: 'https://images.unsplash.com/photo-1586444248902-2f64eddc13df?auto=format&fit=crop&w=800&q=80',
+        variants: [],
+        variantLabel: ''
+      },
+      {
+        id: 'corn-bun',
+        name: 'Corn Bun',
+        category: 'Buns and Bread',
+        price: 80,
+        unit: 'per piece',
+        status: 'Available',
+        featured: false,
+        description: 'Golden-baked artisanal bun with sweet corn kernels folded into a tender, freshly proofed dough.',
+        image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80',
+        variants: [],
+        variantLabel: 'Option'
+      },
+      {
+        id: 'pav-6',
+        name: 'Pav (Pack of 6)',
+        category: 'Buns and Bread',
+        price: 45,
+        unit: 'for 6 pieces',
+        status: 'Available',
+        featured: true,
+        description: 'Classic Nashik-style soft ladi pav baked fresh in small batches using pure, quality ingredients.',
+        image: 'https://images.unsplash.com/photo-1608198093002-ad4e005484ec?auto=format&fit=crop&w=800&q=80',
+        variants: [],
+        variantLabel: ''
+      },
+      {
+        id: 'pav-12',
+        name: 'Pav (Pack of 12)',
+        category: 'Buns and Bread',
+        price: 80,
+        unit: 'for 12 pieces',
+        status: 'Available',
+        featured: false,
+        description: 'Family pack of 12 feather-soft homemade pav buns, ideal for pav bhaji, vada pav, or breakfast.',
+        image: 'https://images.unsplash.com/photo-1549931319-a545dcf3bc73?auto=format&fit=crop&w=800&q=80',
+        variants: [],
+        variantLabel: ''
+      },
+      {
+        id: 'focaccia',
+        name: 'Focaccia',
+        category: 'Buns and Bread',
+        price: 75,
+        unit: 'per slice',
+        status: 'Available',
+        featured: true,
+        description: 'Hand-dimpled, airy Italian-style flatbread drizzled generously with pure olive oil and aromatic herbs.',
+        image: 'https://images.unsplash.com/photo-1573140247632-f8fd74997d5c?auto=format&fit=crop&w=800&q=80',
+        variants: [],
+        variantLabel: ''
+      },
+
+      // Cakes and Bakery Snacks
+      {
+        id: 'cinnamon-roll',
+        name: 'Cinnamon Roll',
+        category: 'Cakes and Bakery Snacks',
+        price: 70,
+        unit: 'per piece',
+        status: 'Available',
+        featured: true,
+        description: 'Warm, swirled homemade pastry layered with fragrant cinnamon sugar and baked to a golden crust.',
+        image: 'https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=800&q=80',
+        variants: [],
+        variantLabel: ''
+      },
+      {
+        id: 'chocolate-muffin',
+        name: 'Chocolate Muffin',
+        category: 'Cakes and Bakery Snacks',
+        price: 65,
+        unit: 'per piece',
+        status: 'Available',
+        featured: false,
+        description: 'Rich, moist cocoa muffin baked in small batches with pure ingredients and zero artificial preservatives.',
+        image: 'https://images.unsplash.com/photo-1607958996333-41aef7caefaa?auto=format&fit=crop&w=800&q=80',
+        variants: [],
+        variantLabel: ''
+      },
+      {
+        id: 'veg-pizza-roll',
+        name: 'Vegetarian Pizza Roll',
+        category: 'Cakes and Bakery Snacks',
+        price: 75,
+        unit: 'per piece',
+        status: 'Available',
+        featured: false,
+        description: 'Soft baked dough rolled with savory tomato herb sauce, vegetables, and melted cheese.',
+        image: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=80',
+        variants: [],
+        variantLabel: ''
+      },
+      {
+        id: 'puffs',
+        name: 'Puffs',
+        category: 'Cakes and Bakery Snacks',
+        price: 50,
+        unit: 'per piece',
+        status: 'Available',
+        featured: true,
+        description: 'Crisp, flaky golden puff pastry baked fresh to order. Custom filling options available upon confirmation.',
+        image: 'https://images.unsplash.com/photo-1623334044303-241021148842?auto=format&fit=crop&w=800&q=80',
+        variants: [
+          { name: 'Standard Veg Puff', price: 50, requiresConfirmation: false }
+        ],
+        variantLabel: 'Filling Option'
+      },
+
+      // Cookies, Biscuits and Toast
+      {
+        id: 'choc-chip-cookies',
+        name: 'Chocolate Chip Cookies',
+        category: 'Cookies, Biscuits and Toast',
+        price: 120,
+        unit: 'per piece',
+        status: 'Available',
+        featured: true,
+        description: 'Hand-scooped bakery-style cookie loaded with rich chocolate chips, crisp edges, and a tender center.',
+        image: 'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=800&q=80',
+        variants: [],
+        variantLabel: ''
+      },
+      {
+        id: 'regular-toast',
+        name: 'Regular Toast',
+        category: 'Cookies, Biscuits and Toast',
+        price: 120,
+        unit: 'per 250 g',
+        status: 'Available',
+        featured: false,
+        description: 'Crunchy, twice-baked golden rusk toast—the ideal homemade companion for your morning or evening chai.',
+        image: 'https://images.unsplash.com/photo-1525351484163-7529414342d8?auto=format&fit=crop&w=800&q=80',
+        variants: [],
+        variantLabel: ''
+      },
+      {
+        id: 'normal-biscuits',
+        name: 'Normal Biscuits',
+        category: 'Cookies, Biscuits and Toast',
+        price: 130,
+        unit: 'per 250 g',
+        status: 'Available',
+        featured: false,
+        description: 'Classic crisp, melt-in-the-mouth homemade tea biscuits baked with care and pure ingredients.',
+        image: 'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=800&q=80',
+        variants: [],
+        variantLabel: ''
+      },
+      {
+        id: 'coconut-biscuits',
+        name: 'Coconut Biscuits',
+        category: 'Cookies, Biscuits and Toast',
+        price: 130,
+        unit: 'per 250 g',
+        status: 'Available',
+        featured: false,
+        description: 'Fragrant, golden-baked biscuits studded with real coconut for a delicate crunch in every bite.',
+        image: 'https://images.unsplash.com/photo-1590080875515-8a3a8dc5735e?auto=format&fit=crop&w=800&q=80',
+        variants: [],
+        variantLabel: ''
+      },
+      {
+        id: 'jelly-biscuits',
+        name: 'Jelly Biscuits',
+        category: 'Cookies, Biscuits and Toast',
+        price: 120,
+        unit: 'per 250 g',
+        status: 'Available',
+        featured: false,
+        description: 'Nostalgic bakery-style shortbread biscuits topped with a sweet, jewel-toned fruit jelly center.',
+        image: 'https://images.unsplash.com/photo-1618923850107-d1a234d7a73a?auto=format&fit=crop&w=800&q=80',
+        variants: [],
+        variantLabel: ''
+      },
+      {
+        id: 'jeera-biscuits',
+        name: 'Jeera Biscuits',
+        category: 'Cookies, Biscuits and Toast',
+        price: null,
+        unit: 'per 250 g',
+        status: 'Preorder Only',
+        featured: false,
+        description: 'Savory, aromatic roasted cumin (jeera) biscuits baked fresh on request. Contact Sakshi for current batch pricing.',
+        image: 'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=800&q=80',
+        variants: [],
+        variantLabel: ''
+      }
+    ];
+
+    const ORDER_STATUSES = [
+      'New Order',
+      'Confirmed',
+      'Preparing',
+      'Ready for Delivery',
+      'Delivered',
+      'Cancelled'
+    ];
+
+    const WHATSAPP_NUMBER = '917058116412';
+    const DISPLAY_PHONE = '7058116412';
+    const INSTAGRAM_URL = 'https://www.instagram.com/bakedbygoldencrust';
+
+    // --- MAIN APP ---
+    function App() {
+      const [activePage, setActivePage] = useState('home');
+      const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+      // Persistent State via localStorage
+      const [products, setProducts] = useState(() => {
+        try {
+          const saved = localStorage.getItem('tgc_products_v1');
+          return saved ? JSON.parse(saved) : INITIAL_PRODUCTS;
+        } catch {
+          return INITIAL_PRODUCTS;
+        }
+      });
+
+      const [cart, setCart] = useState(() => {
+        try {
+          const saved = localStorage.getItem('tgc_cart_v1');
+          return saved ? JSON.parse(saved) : [];
+        } catch {
+          return [];
+        }
+      });
+
+      const [orders, setOrders] = useState(() => {
+        try {
+          const saved = localStorage.getItem('tgc_orders_v1');
+          return saved ? JSON.parse(saved) : [];
+        } catch {
+          return [];
+        }
+      });
+
+      const [customLogo, setCustomLogo] = useState(() => {
+        try {
+          return localStorage.getItem('tgc_logo_v1') || '';
+        } catch {
+          return '';
+        }
+      });
+
+      const [adminPassword, setAdminPassword] = useState(() => {
+        try {
+          return localStorage.getItem('tgc_admin_pw_v1') || 'sakshi2026';
+        } catch {
+          return 'sakshi2026';
+        }
+      });
+
+      const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(false);
+      const [toastMessage, setToastMessage] = useState(null);
+      const [lastSubmittedOrder, setLastSubmittedOrder] = useState(null);
+
+      useEffect(() => {
+        try { localStorage.setItem('tgc_products_v1', JSON.stringify(products)); } catch {}
+      }, [products]);
+
+      useEffect(() => {
+        try { localStorage.setItem('tgc_cart_v1', JSON.stringify(cart)); } catch {}
+      }, [cart]);
+
+      useEffect(() => {
+        try { localStorage.setItem('tgc_orders_v1', JSON.stringify(orders)); } catch {}
+      }, [orders]);
+
+      useEffect(() => {
+        try { localStorage.setItem('tgc_logo_v1', customLogo); } catch {}
+      }, [customLogo]);
+
+      useEffect(() => {
+        try { localStorage.setItem('tgc_admin_pw_v1', adminPassword); } catch {}
+      }, [adminPassword]);
+
+      const showToast = (msg) => {
+        setToastMessage(msg);
+        setTimeout(() => setToastMessage(null), 3200);
+      };
+
+      const navigate = (page) => {
+        setActivePage(page);
+        setMobileMenuOpen(false);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      // Cart Logic (Max 20 units per individual product)
+      const addToCart = (product, quantity = 1, selectedVariant = null) => {
+        if (product.status === 'Sold Out') return;
+
+        const effectivePrice = selectedVariant ? selectedVariant.price : product.price;
+        const requiresConfirmation = selectedVariant ? selectedVariant.requiresConfirmation : (effectivePrice === null);
+        const variantName = selectedVariant ? selectedVariant.name : '';
+        const cartKey = `${product.id}__${variantName}`;
+
+        setCart((prev) => {
+          const existingIndex = prev.findIndex((item) => item.cartKey === cartKey);
+          if (existingIndex > -1) {
+            const currentQty = prev[existingIndex].quantity;
+            const nextQty = Math.min(20, currentQty + quantity);
+            if (currentQty >= 20) {
+              showToast('Maximum 20 units per item online. Contact Sakshi for bulk orders!');
+              return prev;
+            }
+            const updated = [...prev];
+            updated[existingIndex] = { ...updated[existingIndex], quantity: nextQty };
+            showToast(`Updated ${product.name} in basket (${nextQty})`);
+            return updated;
+          } else {
+            const safeQty = Math.min(20, Math.max(1, quantity));
+            showToast(`Added ${product.name} to your basket`);
+            return [
+              ...prev,
+              {
+                cartKey,
+                productId: product.id,
+                name: product.name,
+                unit: product.unit,
+                price: effectivePrice,
+                requiresConfirmation,
+                variantName,
+                status: product.status,
+                image: product.image,
+                quantity: safeQty
+              }
+            ];
+          }
+        });
+      };
+
+      const updateCartQty = (cartKey, delta) => {
+        setCart((prev) =>
+          prev
+            .map((item) => {
+              if (item.cartKey !== cartKey) return item;
+              const newQty = item.quantity + delta;
+              if (newQty > 20) {
+                showToast('Maximum 20 units per item online. Message us for larger orders!');
+                return item;
+              }
+              return { ...item, quantity: newQty };
+            })
+            .filter((item) => item.quantity > 0)
+        );
+      };
+
+      const removeFromCart = (cartKey) => {
+        setCart((prev) => prev.filter((item) => item.cartKey !== cartKey));
+        showToast('Item removed from basket');
+      };
+
+      const cartCount = useMemo(() => cart.reduce((acc, item) => acc + item.quantity, 0), [cart]);
+      const cartSubtotal = useMemo(
+        () => cart.reduce((acc, item) => acc + (item.price ? item.price * item.quantity : 0), 0),
+        [cart]
+      );
+      const hasUnpricedItems = useMemo(
+        () => cart.some((item) => item.requiresConfirmation || item.price === null),
+        [cart]
+      );
+      const hasPreorderItems = useMemo(
+        () => cart.some((item) => item.status === 'Preorder Only'),
+        [cart]
+      );
+
+      const openWhatsAppChat = (text) => {
+        const encoded = encodeURIComponent(text);
+        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`, '_blank', 'noopener,noreferrer');
+      };
+
+      // --- NAVIGATION BAR ---
+      const navItems = [
+        { id: 'home', label: 'Home' },
+        { id: 'shop', label: 'Shop All' },
+        { id: 'buns', label: 'Buns & Bread' },
+        { id: 'snacks', label: 'Cakes & Snacks' },
+        { id: 'cookies', label: 'Cookies & Biscuits' },
+        { id: 'about', label: 'About Us' },
+        { id: 'delivery', label: 'Delivery Info' },
+        { id: 'contact', label: 'Contact' },
+      ];
+
+      return (
+        <div className="min-h-screen flex flex-col selection:bg-gold/30 selection:text-espresso">
+          {/* Top Announcement Strip */}
+          <div className="bg-espresso text-cream text-xs sm:text-sm py-2 px-4 text-center tracking-wide">
+            <span className="text-gold font-semibold">Freshly Baked in Nashik</span> • Zero Preservatives •{' '}
+            <span className="underline decoration-gold/70">₹0 Free Delivery Across Nashik</span> • Cash on Delivery
+          </div>
+
+          {/* Sticky Header */}
+          <header className="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-sand shadow-sm">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="flex items-center justify-between h-20">
+                {/* Brand Logo & Name */}
+                <button
+                  onClick={() => navigate('home')}
+                  className="flex items-center gap-3 text-left group focus:outline-none"
+                >
+                  <BakeryLogo customLogo={customLogo} size="md" />
+                  <div>
+                    <span className="font-serif text-xl sm:text-2xl font-bold text-espresso tracking-tight block leading-none group-hover:text-caramel transition-colors">
+                      The Golden Crust
+                    </span>
+                    <span className="text-[11px] uppercase tracking-[0.2em] text-cocoa/80 font-medium mt-1 block">
+                      Artisanal Home Bakery • Nashik
+                    </span>
+                  </div>
+                </button>
+
+                {/* Desktop Nav */}
+                <nav className="hidden xl:flex items-center gap-5">
+                  {navItems.map((item) => (
+                    <button
+                      key={item.id}
+                      onClick={() => navigate(item.id)}
+                      className={`text-sm font-medium transition-colors py-1 border-b-2 ${
+                        activePage === item.id
+                          ? 'text-caramel border-caramel font-semibold'
+                          : 'text-espresso/80 border-transparent hover:text-caramel'
+                      }`}
+                    >
+                      {item.label}
+                    </button>
+                  ))}
+                </nav>
+
+                {/* Right Actions: Cart + Admin + Mobile Menu */}
+                <div className="flex items-center gap-2 sm:gap-3">
+                  <button
+                    onClick={() => navigate('admin')}
+                    title="Owner Admin Dashboard"
+                    className={`p-2.5 rounded-full border transition-all flex items-center gap-1.5 text-xs font-medium ${
+                      activePage === 'admin'
+                        ? 'bg-espresso text-cream border-espresso'
+                        : 'bg-beige/70 text-cocoa border-sand hover:border-caramel hover:text-espresso'
+                    }`}
+                  >
+                    <Icon name="lock" className="w-4 h-4" />
+                    <span className="hidden sm:inline">Owner</span>
+                  </button>
+
+                  <button
+                    onClick={() => navigate('cart')}
+                    className="relative flex items-center gap-2 bg-espresso hover:bg-cocoa text-cream px-4 py-2.5 rounded-full text-sm font-medium transition-all shadow-sm"
+                  >
+                    <Icon name="bag" className="w-4 h-4 text-gold" />
+                    <span className="hidden sm:inline">Basket</span>
+                    <span className="bg-gold text-espresso font-bold text-xs w-5 h-5 rounded-full flex items-center justify-center">
+                      {cartCount}
+                    </span>
+                  </button>
+
+                  <button
+                    onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                    className="xl:hidden p-2 rounded-lg text-espresso hover:bg-beige transition-colors"
+                    aria-label="Toggle Menu"
+                  >
+                    <Icon name={mobileMenuOpen ? 'close' : 'menu'} className="w-6 h-6" />
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Mobile Drawer Menu */}
+            {mobileMenuOpen && (
+              <div className="xl:hidden bg-cream border-t border-sand px-4 pt-3 pb-6 space-y-1 shadow-lg">
+                {navItems.map((item) => (
+                  <button
+                    key={item.id}
+                    onClick={() => navigate(item.id)}
+                    className={`block w-full text-left px-4 py-3 rounded-xl text-base font-medium transition-colors ${
+                      activePage === item.id
+                        ? 'bg-beige text-caramel font-semibold'
+                        : 'text-espresso hover:bg-beige/50'
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+                <div className="pt-3 border-t border-sand mt-3 flex items-center justify-between px-4">
+                  <button
+                    onClick={() => navigate('admin')}
+                    className="flex items-center gap-2 text-sm font-medium text-cocoa hover:text-espresso"
+                  >
+                    <Icon name="lock" className="w-4 h-4" />
+                    Owner Admin Dashboard
+                  </button>
+                  <a
+                    href={INSTAGRAM_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-1.5 text-sm font-medium text-caramel"
+                  >
+                    <Icon name="instagram" className="w-4 h-4" />
+                    @bakedbygoldencrust
+                  </a>
+                </div>
+              </div>
+            )}
+          </header>
+
+          {/* Toast Feedback Banner */}
+          {toastMessage && (
+            <div className="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 bg-espresso text-cream px-5 py-3 rounded-full shadow-xl border border-gold/40 flex items-center gap-2.5 text-sm font-medium animate-bounce">
+              <span className="w-2 h-2 rounded-full bg-gold"></span>
+              {toastMessage}
+            </div>
+          )}
+
+          {/* Main Content Router */}
+          <main className="flex-grow">
+            {activePage === 'home' && (
+              <HomePage
+                products={products}
+                customLogo={customLogo}
+                navigate={navigate}
+                addToCart={addToCart}
+                openWhatsAppChat={openWhatsAppChat}
+              />
+            )}
+            {activePage === 'shop' && (
+              <CatalogPage
+                title="All Freshly Baked Goods"
+                subtitle="Every item is baked personally by Sakshi in small batches with pure ingredients and zero preservatives."
+                products={products}
+                addToCart={addToCart}
+                openWhatsAppChat={openWhatsAppChat}
+                showCategoryFilter={true}
+              />
+            )}
+            {activePage === 'buns' && (
+              <CatalogPage
+                title="Buns and Bread"
+                subtitle="Soft homemade pav, golden sesame & corn buns, and olive-oil focaccia baked fresh in Nashik."
+                products={products.filter((p) => p.category === 'Buns and Bread')}
+                addToCart={addToCart}
+                openWhatsAppChat={openWhatsAppChat}
+              />
+            )}
+            {activePage === 'snacks' && (
+              <CatalogPage
+                title="Cakes and Bakery Snacks"
+                subtitle="Warm cinnamon rolls, rich chocolate muffins, savory pizza rolls, and crisp homemade puffs."
+                products={products.filter((p) => p.category === 'Cakes and Bakery Snacks')}
+                addToCart={addToCart}
+                openWhatsAppChat={openWhatsAppChat}
+              />
+            )}
+            {activePage === 'cookies' && (
+              <CatalogPage
+                title="Cookies, Biscuits and Toast"
+                subtitle="Crunchy tea-time rusks, hand-scooped chocolate chip cookies, and traditional homemade biscuits."
+                products={products.filter((p) => p.category === 'Cookies, Biscuits and Toast')}
+                addToCart={addToCart}
+                openWhatsAppChat={openWhatsAppChat}
+              />
+            )}
+            {activePage === 'about' && <AboutPage customLogo={customLogo} navigate={navigate} />}
+            {activePage === 'delivery' && <DeliveryPage navigate={navigate} openWhatsAppChat={openWhatsAppChat} />}
+            {activePage === 'contact' && <ContactPage openWhatsAppChat={openWhatsAppChat} />}
+            {activePage === 'cart' && (
+              <CartPage
+                cart={cart}
+                cartSubtotal={cartSubtotal}
+                hasUnpricedItems={hasUnpricedItems}
+                hasPreorderItems={hasPreorderItems}
+                updateCartQty={updateCartQty}
+                removeFromCart={removeFromCart}
+                navigate={navigate}
+              />
+            )}
+            {activePage === 'checkout' && (
+              <CheckoutPage
+                cart={cart}
+                cartSubtotal={cartSubtotal}
+                hasUnpricedItems={hasUnpricedItems}
+                hasPreorderItems={hasPreorderItems}
+                orders={orders}
+                setOrders={setOrders}
+                setCart={setCart}
+                setLastSubmittedOrder={setLastSubmittedOrder}
+                navigate={navigate}
+                openWhatsAppChat={openWhatsAppChat}
+              />
+            )}
+            {activePage === 'order-success' && (
+              <OrderSuccessPage
+                order={lastSubmittedOrder}
+                navigate={navigate}
+                openWhatsAppChat={openWhatsAppChat}
+              />
+            )}
+            {activePage === 'admin' && (
+              <AdminDashboard
+                isAuthenticated={isAdminAuthenticated}
+                setIsAuthenticated={setIsAdminAuthenticated}
+                adminPassword={adminPassword}
+                setAdminPassword={setAdminPassword}
+                products={products}
+                setProducts={setProducts}
+                orders={orders}
+                setOrders={setOrders}
+                customLogo={customLogo}
+                setCustomLogo={setCustomLogo}
+                showToast={showToast}
+                openWhatsAppChat={openWhatsAppChat}
+              />
+            )}
+          </main>
+
+          {/* Floating WhatsApp Contact Button */}
+          <button
+            onClick={() =>
+              openWhatsAppChat(
+                "Hello Sakshi! I'm visiting The Golden Crust website and would like to enquire about today's freshly baked items."
+              )
+            }
+            aria-label="Chat with The Golden Crust on WhatsApp"
+            className="fixed bottom-5 right-5 z-40 bg-[#25D366] hover:bg-[#1ebe5d] text-white px-4 py-3.5 rounded-full shadow-xl flex items-center gap-2.5 transition-transform hover:scale-105 focus:outline-none"
+          >
+            <Icon name="whatsapp" className="w-6 h-6" />
+            <span className="font-semibold text-sm hidden sm:inline">Chat on WhatsApp</span>
+          </button>
+
+          {/* Footer */}
+          <footer className="bg-espresso text-cream/90 border-t border-gold/20 mt-16">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+                {/* Brand */}
+                <div className="space-y-4">
+                  <div className="flex items-center gap-3">
+                    <BakeryLogo customLogo={customLogo} size="md" />
+                    <div>
+                      <h3 className="font-serif text-xl font-bold text-cream">The Golden Crust</h3>
+                      <p className="text-xs text-gold tracking-wider uppercase">Baked by Sakshi</p>
+                    </div>
+                  </div>
+                  <p className="text-sm text-cream/75 leading-relaxed">
+                    An owner-operated homemade bakery in Nashik. Every bun, loaf, puff, and biscuit is baked personally by Sakshi with pure ingredients and zero preservatives.
+                  </p>
+                  <div className="flex items-center gap-3 pt-1">
+                    <a
+                      href={INSTAGRAM_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-cream/10 hover:bg-gold hover:text-espresso text-xs font-medium transition-colors"
+                    >
+                      <Icon name="instagram" className="w-4 h-4" />
+                      @bakedbygoldencrust
+                    </a>
+                  </div>
+                </div>
+
+                {/* Menu Categories */}
+                <div>
+                  <h4 className="font-serif text-lg font-semibold text-gold mb-4">Bakery Menu</h4>
+                  <ul className="space-y-2.5 text-sm text-cream/80">
+                    <li><button onClick={() => navigate('shop')} className="hover:text-gold transition-colors">Shop All Products</button></li>
+                    <li><button onClick={() => navigate('buns')} className="hover:text-gold transition-colors">Buns & Bread</button></li>
+                    <li><button onClick={() => navigate('snacks')} className="hover:text-gold transition-colors">Cakes & Bakery Snacks</button></li>
+                    <li><button onClick={() => navigate('cookies')} className="hover:text-gold transition-colors">Cookies, Biscuits & Toast</button></li>
+                  </ul>
+                </div>
+
+                {/* Customer Info */}
+                <div>
+                  <h4 className="font-serif text-lg font-semibold text-gold mb-4">Ordering & Info</h4>
+                  <ul className="space-y-2.5 text-sm text-cream/80">
+                    <li><button onClick={() => navigate('about')} className="hover:text-gold transition-colors">Our Story (About Sakshi)</button></li>
+                    <li><button onClick={() => navigate('delivery')} className="hover:text-gold transition-colors">Delivery Information (₹0 Fee)</button></li>
+                    <li><button onClick={() => navigate('contact')} className="hover:text-gold transition-colors">Contact & Bulk Enquiries</button></li>
+                    <li><button onClick={() => navigate('admin')} className="hover:text-gold transition-colors flex items-center gap-1.5"><Icon name="lock" className="w-3.5 h-3.5" /> Owner Login</button></li>
+                  </ul>
+                </div>
+
+                {/* Location & WhatsApp */}
+                <div className="space-y-3">
+                  <h4 className="font-serif text-lg font-semibold text-gold mb-4">Visit & Order</h4>
+                  <p className="text-sm text-cream/80 flex items-start gap-2.5">
+                    <Icon name="pin" className="w-5 h-5 text-gold flex-shrink-0 mt-0.5" />
+                    <span>Gangapur Road, Nashik,<br />Maharashtra, India</span>
+                  </p>
+                  <p className="text-sm text-cream/80">
+                    <strong className="text-cream">WhatsApp / Phone:</strong> +91 {DISPLAY_PHONE}
+                  </p>
+                  <p className="text-xs text-cream/65 leading-relaxed">
+                    • Cash on Delivery (COD) Only<br />
+                    • Fresh Preorders: 24–48 Hours Notice<br />
+                    • Free Delivery Across Nashik (₹0)
+                  </p>
+                </div>
+              </div>
+
+              <div className="border-t border-cream/15 mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-cream/60 gap-4">
+                <p>© {new Date().getFullYear()} The Golden Crust, Nashik. Baked with love by Sakshi.</p>
+                <p>No Preservatives • Pure Ingredients • Cash on Delivery</p>
+              </div>
+            </div>
+          </footer>
+        </div>
+      );
+    }
+
+    // --- PRODUCT CARD COMPONENT ---
+    function ProductCard({ product, addToCart, openWhatsAppChat }) {
+      const [qty, setQty] = useState(1);
+      const [selectedVariantIdx, setSelectedVariantIdx] = useState(0);
+
+      const hasVariants = product.variants && product.variants.length > 0;
+      const activeVariant = hasVariants ? product.variants[selectedVariantIdx] : null;
+      const displayPrice = activeVariant ? activeVariant.price : product.price;
+      const isPriceUnset = displayPrice === null || displayPrice === undefined || (activeVariant && activeVariant.requiresConfirmation);
+      const isSoldOut = product.status === 'Sold Out';
+
+      const statusBadgeStyles = {
+        'Available': 'bg-emerald-100 text-emerald-900 border-emerald-300',
+        'Sold Out': 'bg-rose-100 text-rose-900 border-rose-300',
+        'Preorder Only': 'bg-amber-100 text-amber-900 border-amber-300'
+      };
+
+      return (
+        <div className={`bg-white rounded-2xl border border-sand overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col justify-between ${isSoldOut ? 'opacity-80' : ''}`}>
+          <div>
+            {/* Image & Status Badge */}
+            <div className="relative h-56 bg-beige overflow-hidden">
+              <img
+                src={product.image}
+                alt={product.name}
+                className={`w-full h-full object-cover transition-transform duration-500 hover:scale-105 ${isSoldOut ? 'grayscale' : ''}`}
+                loading="lazy"
+              />
+              <span className={`absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-semibold border shadow-sm ${statusBadgeStyles[product.status] || statusBadgeStyles['Available']}`}>
+                {product.status}
+              </span>
+              <span className="absolute bottom-3 right-3 bg-espresso/85 backdrop-blur-sm text-cream text-[11px] px-2.5 py-1 rounded-full">
+                {product.category}
+              </span>
+            </div>
+
+            {/* Content */}
+            <div className="p-5">
+              <div className="flex items-start justify-between gap-2">
+                <h3 className="font-serif text-xl font-bold text-espresso leading-snug">{product.name}</h3>
+              </div>
+
+              {/* Price Display */}
+              <div className="mt-2">
+                {isPriceUnset ? (
+                  <span className="inline-block text-sm font-semibold text-caramel bg-beige px-3 py-1 rounded-lg border border-sand">
+                    Contact for Price / Confirmation Required
+                  </span>
+                ) : (
+                  <div className="flex items-baseline gap-1.5">
+                    <span className="text-2xl font-bold text-espresso">₹{displayPrice}</span>
+                    <span className="text-xs font-medium text-cocoa">{product.unit}</span>
+                  </div>
+                )}
+              </div>
+
+              <p className="mt-3 text-sm text-cocoa/90 leading-relaxed line-clamp-3">
+                {product.description}
+              </p>
+
+              {/* Variants Selector (if applicable) */}
+              {hasVariants && (
+                <div className="mt-4">
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-cocoa mb-1.5">
+                    {product.variantLabel || 'Select Option'}
+                  </label>
+                  <select
+                    value={selectedVariantIdx}
+                    onChange={(e) => setSelectedVariantIdx(Number(e.target.value))}
+                    disabled={isSoldOut}
+                    className="w-full rounded-xl border border-sand bg-cream px-3 py-2 text-sm text-espresso focus:outline-none focus:border-caramel"
+                  >
+                    {product.variants.map((v, idx) => (
+                      <option key={idx} value={idx}>
+                        {v.name} {v.price !== null && !v.requiresConfirmation ? `(₹${v.price})` : '(Confirm Price)'}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Actions Footer */}
+          <div className="px-5 pb-5 pt-2 border-t border-beige/80">
+            {isSoldOut ? (
+              <button
+                disabled
+                className="w-full py-3 rounded-xl bg-stone-200 text-stone-500 font-semibold text-sm cursor-not-allowed"
+              >
+                Currently Sold Out
+              </button>
+            ) : (
+              <div className="space-y-2.5">
+                <div className="flex items-center gap-2">
+                  {/* Quantity Selector */}
+                  <div className="flex items-center border border-sand rounded-xl bg-cream">
+                    <button
+                      type="button"
+                      onClick={() => setQty((q) => Math.max(1, q - 1))}
+                      className="px-3 py-2 text-espresso font-bold hover:bg-beige rounded-l-xl"
+                      aria-label="Decrease quantity"
+                    >
+                      −
+                    </button>
+                    <span className="px-2.5 text-sm font-semibold text-espresso min-w-[2rem] text-center">
+                      {qty}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setQty((q) => Math.min(20, q + 1))}
+                      className="px-3 py-2 text-espresso font-bold hover:bg-beige rounded-r-xl"
+                      aria-label="Increase quantity"
+                    >
+                      +
+                    </button>
+                  </div>
+
+                  {/* Add to Cart Button */}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      addToCart(product, qty, activeVariant);
+                      setQty(1);
+                    }}
+                    className="flex-1 bg-espresso hover:bg-cocoa text-cream font-semibold text-sm py-2.5 px-4 rounded-xl transition-colors shadow-sm"
+                  >
+                    {isPriceUnset ? 'Add for Quote' : 'Add to Cart'}
+                  </button>
+                </div>
+
+                {isPriceUnset && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      openWhatsAppChat(
+                        `Hello Sakshi! Could you please share the price and availability for ${product.name}${activeVariant ? ` (${activeVariant.name})` : ''}?`
+                      )
+                    }
+                    className="w-full py-2 px-3 rounded-xl bg-beige hover:bg-sand text-espresso text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors"
+                  >
+                    <Icon name="whatsapp" className="w-4 h-4 text-[#25D366]" />
+                    Ask Price on WhatsApp
+                  </button>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    // --- 1. HOME PAGE ---
+    function HomePage({ products, customLogo, navigate, addToCart, openWhatsAppChat }) {
+      const featuredProducts = products.filter((p) => p.featured).slice(0, 6);
+
+      return (
+        <div>
+          {/* Hero Section */}
+          <section className="relative bg-beige/70 border-b border-sand overflow-hidden">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                {/* Left Copy */}
+                <div className="lg:col-span-6 space-y-6">
+                  <div className="inline-flex items-center gap-3 bg-cream px-4 py-2 rounded-full border border-sand shadow-sm">
+                    <BakeryLogo customLogo={customLogo} size="sm" />
+                    <span className="text-xs sm:text-sm font-semibold text-caramel tracking-wide">
+                      Handcrafted in Gangapur Road, Nashik
+                    </span>
+                  </div>
+
+                  <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-espresso leading-[1.12]">
+                    Warm, Honest & Freshly Baked by Hand.
+                  </h1>
+
+                  <p className="text-base sm:text-lg text-cocoa leading-relaxed max-w-xl">
+                    Welcome to <strong className="text-espresso">The Golden Crust</strong>. Every bun, loaf, cinnamon roll, puff, and tea-time biscuit is baked personally by <strong className="text-espresso">Sakshi</strong>—with pure ingredients, olive oil where applicable, and strictly zero preservatives.
+                  </p>
+
+                  <div className="flex flex-wrap items-center gap-4 pt-2">
+                    <button
+                      onClick={() => navigate('shop')}
+                      className="bg-espresso hover:bg-cocoa text-cream font-semibold px-7 py-4 rounded-full text-base shadow-md transition-all flex items-center gap-2"
+                    >
+                      <Icon name="bag" className="w-5 h-5 text-gold" />
+                      Shop Fresh Bakes
+                    </button>
+                    <button
+                      onClick={() =>
+                        openWhatsAppChat(
+                          "Hello Sakshi! I'd like to place an order from The Golden Crust."
+                        )
+                      }
+                      className="bg-cream hover:bg-sand/60 text-espresso border border-espresso/20 font-semibold px-6 py-4 rounded-full text-base transition-all flex items-center gap-2"
+                    >
+                      <Icon name="whatsapp" className="w-5 h-5 text-[#25D366]" />
+                      Order on WhatsApp
+                    </button>
+                  </div>
+
+                  {/* Quick Trust Badges */}
+                  <div className="grid grid-cols-3 gap-3 pt-4 border-t border-sand/80">
+                    <div>
+                      <p className="font-serif font-bold text-lg text-espresso">100%</p>
+                      <p className="text-xs text-cocoa">Preservative-Free</p>
+                    </div>
+                    <div>
+                      <p className="font-serif font-bold text-lg text-espresso">₹0 Fee</p>
+                      <p className="text-xs text-cocoa">Free Nashik Delivery</p>
+                    </div>
+                    <div>
+                      <p className="font-serif font-bold text-lg text-espresso">COD</p>
+                      <p className="text-xs text-cocoa">Pay on Delivery</p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Right Hero Image */}
+                <div className="lg:col-span-6">
+                  <div className="relative rounded-3xl overflow-hidden shadow-xl border-4 border-white">
+                    <img
+                      src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1200&q=85"
+                      alt="Freshly baked artisanal breads and buns at The Golden Crust Nashik"
+                      className="w-full h-[360px] sm:h-[480px] object-cover"
+                    />
+                    <div className="absolute bottom-4 left-4 right-4 bg-cream/95 backdrop-blur-md p-4 rounded-2xl border border-sand shadow-md flex items-center justify-between gap-4">
+                      <div>
+                        <p className="font-serif font-bold text-espresso text-base">Baked Personally by Sakshi</p>
+                        <p className="text-xs text-cocoa">Small-batch homemade quality • No helpers, no shortcuts</p>
+                      </div>
+                      <span className="bg-gold/25 text-espresso font-bold text-xs px-3 py-1.5 rounded-full whitespace-nowrap">
+                        Nashik, MH
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Highlight Strip: Freshly Baked & Free Delivery */}
+          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-10">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="bg-white p-6 rounded-2xl border border-sand shadow-sm flex items-start gap-4">
+                <div className="p-3 rounded-xl bg-beige text-caramel">
+                  <Icon name="sparkles" className="w-6 h-6" />
+                </div>
+                <div>
+                  <h3 className="font-serif font-bold text-lg text-espresso">Freshly Baked, No Preservatives</h3>
+                  <p className="text-sm text-cocoa mt-1">Baked fresh in small batches using pure ingredients and olive oil where applicable.</p>
+                </div>
+              </div>
+
+              <div className="bg-white p-6 rounded-2xl border border-sand shadow-sm flex items-start gap-4">
+                <div className="p-3 rounded-xl bg-beige text-caramel">
+                  <Icon name="truck" className="w-6 h-6" />
+                </div>
+                <div>
+                  <h3 className="font-serif font-bold text-lg text-espresso">Free Delivery Across Nashik</h3>
+                  <p className="text-sm text-cocoa mt-1">₹0 delivery charges, ₹0 platform fees, and Cash on Delivery across Nashik.</p>
+                </div>
+              </div>
+
+              <div className="bg-white p-6 rounded-2xl border border-sand shadow-sm flex items-start gap-4">
+                <div className="p-3 rounded-xl bg-beige text-caramel">
+                  <Icon name="heart" className="w-6 h-6" />
+                </div>
+                <div>
+                  <h3 className="font-serif font-bold text-lg text-espresso">Personal Homemade Care</h3>
+                  <p className="text-sm text-cocoa mt-1">Prepared personally by Sakshi from scratch—never factory-produced.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Product Categories */}
+          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
+            <div className="text-center max-w-2xl mx-auto mb-10">
+              <span className="text-xs uppercase tracking-[0.2em] text-caramel font-bold">Explore Our Oven</span>
+              <h2 className="font-serif text-3xl sm:text-4xl font-bold text-espresso mt-2">Browse by Category</h2>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {[
+                {
+                  id: 'buns',
+                  title: 'Buns and Bread',
+                  desc: 'Sesame Buns, Corn Buns, Soft Nashik Pav & Olive-Oil Focaccia',
+                  img: 'https://images.unsplash.com/photo-1586444248902-2f64eddc13df?auto=format&fit=crop&w=800&q=80'
+                },
+                {
+                  id: 'snacks',
+                  title: 'Cakes and Bakery Snacks',
+                  desc: 'Cinnamon Rolls, Chocolate Muffins, Veg Pizza Rolls & Puffs',
+                  img: 'https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=800&q=80'
+                },
+                {
+                  id: 'cookies',
+                  title: 'Cookies, Biscuits and Toast',
+                  desc: 'Choc Chip Cookies, Regular Toast, Coconut, Jeera & Jelly Biscuits',
+                  img: 'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=800&q=80'
+                }
+              ].map((cat) => (
+                <button
+                  key={cat.id}
+                  onClick={() => navigate(cat.id)}
+                  className="group relative h-64 rounded-2xl overflow-hidden text-left shadow-sm border border-sand"
+                >
+                  <img
+                    src={cat.img}
+                    alt={cat.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-espresso/90 via-espresso/40 to-transparent flex flex-col justify-end p-6">
+                    <h3 className="font-serif text-2xl font-bold text-cream group-hover:text-gold transition-colors">
+                      {cat.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-cream/85 mt-1">{cat.desc}</p>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </section>
+
+          {/* Featured Products */}
+          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+              <div>
+                <span className="text-xs uppercase tracking-[0.2em] text-caramel font-bold">Customer Favourites</span>
+                <h2 className="font-serif text-3xl sm:text-4xl font-bold text-espresso mt-1">Fresh from Today's Bake</h2>
+              </div>
+              <button
+                onClick={() => navigate('shop')}
+                className="text-sm font-semibold text-caramel hover:text-espresso underline underline-offset-4"
+              >
+                View Complete Menu ({products.length} items) →
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {featuredProducts.map((product) => (
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  addToCart={addToCart}
+                  openWhatsAppChat={openWhatsAppChat}
+                />
+              ))}
+            </div>
+          </section>
+
+          {/* How to Order Instructions */}
+          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
+            <div className="bg-beige rounded-3xl border border-sand p-8 sm:p-12">
+              <div className="text-center max-w-2xl mx-auto mb-10">
+                <span className="text-xs uppercase tracking-[0.2em] text-caramel font-bold">Simple & Transparent</span>
+                <h2 className="font-serif text-3xl font-bold text-espresso mt-2">How Ordering Works</h2>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                {[
+                  { step: '01', title: 'Choose Your Bakes', desc: 'Pick your items and quantities (up to 20 units per item online).' },
+                  { step: '02', title: 'Review Your Basket', desc: 'Check your exact ₹ total with ₹0 delivery and ₹0 hidden fees.' },
+                  { step: '03', title: 'Confirm via WhatsApp', desc: 'Submit your Nashik address and send your order summary to Sakshi on WhatsApp.' },
+                  { step: '04', title: 'Cash on Delivery', desc: 'Fresh preorders take 24–48 hrs. Pay in cash when your order arrives.' }
+                ].map((item) => (
+                  <div key={item.step} className="bg-cream p-6 rounded-2xl border border-sand">
+                    <span className="font-serif text-2xl font-bold text-gold">{item.step}</span>
+                    <h3 className="font-serif font-bold text-lg text-espresso mt-2">{item.title}</h3>
+                    <p className="text-sm text-cocoa mt-1.5 leading-relaxed">{item.desc}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-10 pt-8 border-t border-sand flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p className="text-sm text-cocoa text-center sm:text-left">
+                  Follow daily baking updates on Instagram at{' '}
+                  <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-caramel underline">
+                    @bakedbygoldencrust
+                  </a>
+                </p>
+                <div className="flex items-center gap-3">
+                  <button
+                    onClick={() => navigate('shop')}
+                    className="bg-espresso text-cream px-6 py-3 rounded-full text-sm font-semibold hover:bg-cocoa transition-colors"
+                  >
+                    Start Ordering
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      );
+    }
+
+    // --- 2. CATALOG PAGE ---
+    function CatalogPage({ title, subtitle, products, addToCart, openWhatsAppChat, showCategoryFilter = false }) {
+      const [selectedCategory, setSelectedCategory] = useState('All');
+      const [searchTerm, setSearchTerm] = useState('');
+
+      const categories = ['All', 'Buns and Bread', 'Cakes and Bakery Snacks', 'Cookies, Biscuits and Toast'];
+
+      const filteredProducts = products.filter((p) => {
+        const matchesCat = !showCategoryFilter || selectedCategory === 'All' || p.category === selectedCategory;
+        const matchesSearch =
+          p.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+          p.description.toLowerCase().includes(searchTerm.toLowerCase());
+        return matchesCat && matchesSearch;
+      });
+
+      return (
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div className="max-w-3xl">
+            <h1 className="font-serif text-3xl sm:text-4xl font-bold text-espresso">{title}</h1>
+            <p className="text-cocoa mt-2 text-base leading-relaxed">{subtitle}</p>
+          </div>
+
+          {/* Filter & Search Bar */}
+          <div className="mt-8 flex flex-col md:flex-row md:items-center justify-between gap-4 bg-beige/70 p-4 rounded-2xl border border-sand">
+            {showCategoryFilter ? (
+              <div className="flex flex-wrap gap-2">
+                {categories.map((cat) => (
+                  <button
+                    key={cat}
+                    onClick={() => setSelectedCategory(cat)}
+                    className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors ${
+                      selectedCategory === cat
+                        ? 'bg-espresso text-cream'
+                        : 'bg-cream text-cocoa hover:bg-sand/60 border border-sand'
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <div className="text-sm font-medium text-cocoa">
+                Showing <strong className="text-espresso">{filteredProducts.length}</strong> homemade items
+              </div>
+            )}
+
+            <input
+              type="text"
+              placeholder="Search buns, biscuits, puffs..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="w-full md:w-64 px-4 py-2 rounded-full bg-cream border border-sand text-sm text-espresso focus:outline-none focus:border-caramel"
+            />
+          </div>
+
+          {/* Bulk & Preorder Notice */}
+          <div className="mt-4 bg-cream border border-sand rounded-xl px-4 py-3 text-xs sm:text-sm text-cocoa flex flex-wrap items-center justify-between gap-2">
+            <span>
+              <strong>Note:</strong> Online orders allow up to 20 units per item. Fresh preorders require 24–48 hours.
+            </span>
+            <button
+              onClick={() =>
+                openWhatsAppChat("Hello Sakshi! I'd like to enquire about a large/bulk order from The Golden Crust.")
+              }
+              className="text-caramel font-semibold hover:underline"
+            >
+              Need more than 20 units? Contact us →
+            </button>
+          </div>
+
+          {/* Product Grid */}
+          {filteredProducts.length === 0 ? (
+            <div className="text-center py-16 bg-white rounded-2xl border border-sand mt-8">
+              <p className="font-serif text-xl text-espresso">No matching bakery items found.</p>
+              <button
+                onClick={() => { setSelectedCategory('All'); setSearchTerm(''); }}
+                className="mt-4 px-5 py-2 rounded-full bg-espresso text-cream text-sm font-medium"
+              >
+                Reset Filters
+              </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+              {filteredProducts.map((product) => (
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  addToCart={addToCart}
+                  openWhatsAppChat={openWhatsAppChat}
+                />
+              ))}
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    // --- 3. ABOUT US PAGE ---
+    function AboutPage({ customLogo, navigate }) {
+      return (
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+          <div className="bg-beige rounded-3xl border border-sand p-8 sm:p-12">
+            <div className="flex flex-col md:flex-row items-center gap-8">
+              <BakeryLogo customLogo={customLogo} size="lg" />
+              <div>
+                <span className="text-xs uppercase tracking-[0.2em] text-caramel font-bold">Owner-Operated Home Bakery</span>
+                <h1 className="font-serif text-3xl sm:text-4xl font-bold text-espresso mt-1">
+                  Baked Personally by Sakshi
+                </h1>
+                <p className="text-cocoa mt-2 text-sm sm:text-base">
+                  Gangapur Road, Nashik, Maharashtra, India
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-8 space-y-5 text-cocoa leading-relaxed text-base">
+              <p>
+                <strong className="text-espresso">The Golden Crust</strong> began with a simple belief: bread and bakery treats taste best when they are made slowly, honestly, and by hand—just like you would bake for your own family.
+              </p>
+              <p>
+                Unlike commercial bakeries with assembly lines and outsourced staff, The Golden Crust is completely <strong className="text-espresso">owner-operated by Sakshi</strong>. Every single batch—from kneading soft Nashik pav and shaping sesame buns to rolling cinnamon swirls and baking crisp tea-time biscuits—is prepared personally by Sakshi without additional helpers.
+              </p>
+              <p>
+                Because every product passes through her own hands, each order receives genuine care, hygiene, and attention to detail. We never use chemical preservatives, premixes, or artificial shelf-life enhancers, and we use pure ingredients including <strong className="text-espresso">olive oil where applicable</strong> (such as our hand-dimpled Focaccia).
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
+              {[
+                { title: 'Zero Preservatives', desc: 'Real food meant to be enjoyed fresh, never stored on warehouse shelves.' },
+                { title: 'Pure Ingredients', desc: 'Carefully chosen flours, seeds, cocoa, butter, and olive oil where applicable.' },
+                { title: 'One-Woman Craftsmanship', desc: 'Personally mixed, proofed, shaped, and baked by Sakshi in Nashik.' },
+                { title: 'Small-Batch Freshness', desc: 'Baked to order so your buns, puffs, and cookies arrive warm and fragrant.' }
+              ].map((val) => (
+                <div key={val.title} className="bg-cream p-5 rounded-2xl border border-sand">
+                  <h3 className="font-serif font-bold text-lg text-espresso">{val.title}</h3>
+                  <p className="text-sm text-cocoa mt-1">{val.desc}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-10 flex flex-wrap gap-4">
+              <button
+                onClick={() => navigate('shop')}
+                className="bg-espresso text-cream px-7 py-3.5 rounded-full text-sm font-semibold hover:bg-cocoa transition-colors"
+              >
+                Explore Today's Menu
+              </button>
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-cream text-espresso border border-sand px-6 py-3.5 rounded-full text-sm font-semibold hover:bg-sand/50 transition-colors inline-flex items-center gap-2"
+              >
+                <Icon name="instagram" className="w-4 h-4 text-caramel" />
+                See Our Bakes on Instagram
+              </a>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // --- 4. DELIVERY INFORMATION PAGE ---
+    function DeliveryPage({ navigate, openWhatsAppChat }) {
+      return (
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+          <div>
+            <span className="text-xs uppercase tracking-[0.2em] text-caramel font-bold">Nashik Local Delivery</span>
+            <h1 className="font-serif text-3xl sm:text-4xl font-bold text-espresso mt-1">Delivery Information</h1>
+            <p className="text-cocoa mt-2">Clear, honest terms with zero hidden charges.</p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="bg-white p-6 rounded-2xl border border-sand text-center">
+              <p className="text-xs uppercase tracking-wider text-cocoa font-semibold">Delivery Charges</p>
+              <p className="font-serif text-4xl font-bold text-espresso mt-2">₹0</p>
+              <p className="text-xs text-emerald-800 font-medium mt-1">Free across Nashik</p>
+            </div>
+            <div className="bg-white p-6 rounded-2xl border border-sand text-center">
+              <p className="text-xs uppercase tracking-wider text-cocoa font-semibold">Platform & Hidden Fees</p>
+              <p className="font-serif text-4xl font-bold text-espresso mt-2">₹0</p>
+              <p className="text-xs text-cocoa mt-1">Pay only for your bakes</p>
+            </div>
+            <div className="bg-white p-6 rounded-2xl border border-sand text-center">
+              <p className="text-xs uppercase tracking-wider text-cocoa font-semibold">Payment Method</p>
+              <p className="font-serif text-3xl font-bold text-espresso mt-2">COD Only</p>
+              <p className="text-xs text-cocoa mt-1">Cash on Delivery</p>
+            </div>
+          </div>
+
+          <div className="bg-beige rounded-3xl border border-sand p-6 sm:p-8 space-y-5 text-sm sm:text-base text-cocoa leading-relaxed">
+            <h2 className="font-serif text-2xl font-bold text-espresso">Important Delivery Conditions</h2>
+            <ul className="space-y-3 list-disc pl-5">
+              <li>
+                <strong className="text-espresso">Service Area:</strong> Delivery is available across Nashik (prepared from our kitchen on Gangapur Road, Nashik).
+              </li>
+              <li>
+                <strong className="text-espresso">Free Delivery (₹0):</strong> We charge ₹0 delivery fee, ₹0 packaging/platform fees, and zero hidden charges.
+              </li>
+              <li>
+                <strong className="text-espresso">Delivery Timing:</strong> Delivery timing depends on your specific location in Nashik and daily baking schedules. Once you place your order, Sakshi will confirm your delivery window directly on WhatsApp.
+              </li>
+              <li>
+                <strong className="text-espresso">Fresh Preorders (24–48 Hours):</strong> Because everything is baked fresh from scratch without preservatives, fresh preorders require <strong>24–48 hours</strong> notice.
+              </li>
+              <li>
+                <strong className="text-espresso">Order Quantity Limit:</strong> Online orders accept up to <strong>20 units per individual product</strong>. For larger party or event orders, please message us directly on WhatsApp.
+              </li>
+              <li>
+                <strong className="text-espresso">Cash on Delivery (COD):</strong> No advance online payment is required. Simply pay in cash when your order is delivered to your doorstep.
+              </li>
+            </ul>
+
+            <div className="pt-4 flex flex-wrap gap-3">
+              <button
+                onClick={() => navigate('shop')}
+                className="bg-espresso text-cream px-6 py-3 rounded-full text-sm font-semibold hover:bg-cocoa"
+              >
+                Browse Bakery Menu
+              </button>
+              <button
+                onClick={() =>
+                  openWhatsAppChat("Hello Sakshi! I'd like to check delivery timing for my area in Nashik.")
+                }
+                className="bg-cream text-espresso border border-sand px-6 py-3 rounded-full text-sm font-semibold hover:bg-sand/50 inline-flex items-center gap-2"
+              >
+                <Icon name="whatsapp" className="w-4 h-4 text-[#25D366]" />
+                Ask About Your Area
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // --- 5. CONTACT US PAGE ---
+    function ContactPage({ openWhatsAppChat }) {
+      const [name, setName] = useState('');
+      const [area, setArea] = useState('');
+      const [message, setMessage] = useState('');
+
+      const handleQuickMessage = (e) => {
+        e.preventDefault();
+        const text = `Hello Sakshi! My name is ${name || 'a customer'}${area ? ` from ${area}, Nashik` : ''}.
+
+Enquiry: ${message}`;
+        openWhatsAppChat(text);
+      };
+
+      return (
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+            <div className="space-y-6">
+              <div>
+                <span className="text-xs uppercase tracking-[0.2em] text-caramel font-bold">Get in Touch</span>
+                <h1 className="font-serif text-3xl sm:text-4xl font-bold text-espresso mt-1">Contact The Golden Crust</h1>
+                <p className="text-cocoa mt-2 leading-relaxed">
+                  Have a question about today's fresh batch, Jeera biscuit pricing, Puff fillings, or an order larger than 20 pieces? Reach out directly to Sakshi.
+                </p>
+              </div>
+
+              <div className="bg-beige rounded-2xl border border-sand p-6 space-y-4">
+                <div>
+                  <p className="text-xs uppercase tracking-wider text-cocoa font-semibold">Baker & Owner</p>
+                  <p className="font-serif text-xl font-bold text-espresso">Sakshi</p>
+                </div>
+                <div>
+                  <p className="text-xs uppercase tracking-wider text-cocoa font-semibold">Bakery Location</p>
+                  <p className="text-espresso font-medium">Gangapur Road, Nashik, Maharashtra, India</p>
+                </div>
+                <div>
+                  <p className="text-xs uppercase tracking-wider text-cocoa font-semibold">WhatsApp & Phone</p>
+                  <p className="text-espresso font-bold text-lg">+91 {DISPLAY_PHONE}</p>
+                </div>
+                <div className="pt-2 flex flex-wrap gap-3">
+                  <button
+                    onClick={() => openWhatsAppChat("Hello Sakshi! I'd like to connect regarding The Golden Crust.")}
+                    className="bg-[#25D366] hover:bg-[#1ebe5d] text-white px-5 py-2.5 rounded-full text-sm font-semibold inline-flex items-center gap-2"
+                  >
+                    <Icon name="whatsapp" className="w-4 h-4" />
+                    Message on WhatsApp
+                  </button>
+                  <a
+                    href={INSTAGRAM_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="bg-cream hover:bg-sand/60 text-espresso border border-sand px-5 py-2.5 rounded-full text-sm font-semibold inline-flex items-center gap-2"
+                  >
+                    <Icon name="instagram" className="w-4 h-4 text-caramel" />
+                    Instagram
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* Direct WhatsApp Enquiry Form */}
+            <form onSubmit={handleQuickMessage} className="bg-white rounded-3xl border border-sand p-6 sm:p-8 shadow-sm space-y-4">
+              <h2 className="font-serif text-2xl font-bold text-espresso">Send a Quick WhatsApp Enquiry</h2>
+              <p className="text-xs text-cocoa">Opens WhatsApp with your message prefilled for Sakshi.</p>
+
+              <div>
+                <label className="block text-sm font-medium text-espresso mb-1">Your Name</label>
+                <input
+                  type="text"
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="e.g., Priya Deshmukh"
+                  className="w-full px-4 py-2.5 rounded-xl bg-cream border border-sand text-sm focus:outline-none focus:border-caramel"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-espresso mb-1">Your Locality in Nashik</label>
+                <input
+                  type="text"
+                  value={area}
+                  onChange={(e) => setArea(e.target.value)}
+                  placeholder="e.g., College Road, Gangapur Road, Indira Nagar"
+                  className="w-full px-4 py-2.5 rounded-xl bg-cream border border-sand text-sm focus:outline-none focus:border-caramel"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-espresso mb-1">Your Message / Custom Request</label>
+                <textarea
+                  rows="4"
+                  required
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  placeholder="Ask about bulk orders (20+ units), Jeera biscuits pricing, or custom puff fillings..."
+                  className="w-full px-4 py-2.5 rounded-xl bg-cream border border-sand text-sm focus:outline-none focus:border-caramel"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                className="w-full bg-espresso hover:bg-cocoa text-cream font-semibold py-3.5 rounded-xl text-sm transition-colors flex items-center justify-center gap-2"
+              >
+                <Icon name="whatsapp" className="w-5 h-5 text-[#25D366]" />
+                Send via WhatsApp
+              </button>
+            </form>
+          </div>
+        </div>
+      );
+    }
+
+    // --- 6. SHOPPING CART PAGE ---
+    function CartPage({ cart, cartSubtotal, hasUnpricedItems, hasPreorderItems, updateCartQty, removeFromCart, navigate }) {
+      if (cart.length === 0) {
+        return (
+          <div className="max-w-3xl mx-auto px-4 py-20 text-center">
+            <div className="w-16 h-16 rounded-full bg-beige border border-sand flex items-center justify-center mx-auto text-caramel">
+              <Icon name="bag" className="w-8 h-8" />
+            </div>
+            <h1 className="font-serif text-3xl font-bold text-espresso mt-5">Your Bakery Basket is Empty</h1>
+            <p className="text-cocoa mt-2 max-w-md mx-auto">
+              Explore freshly baked buns, pav, cinnamon rolls, puffs, and homemade biscuits from The Golden Crust.
+            </p>
+            <button
+              onClick={() => navigate('shop')}
+              className="mt-6 bg-espresso hover:bg-cocoa text-cream font-semibold px-7 py-3.5 rounded-full text-sm transition-colors"
+            >
+              Browse Bakery Menu
+            </button>
+          </div>
+        );
+      }
+
+      return (
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <h1 className="font-serif text-3xl sm:text-4xl font-bold text-espresso">Your Bakery Basket</h1>
+          <p className="text-cocoa mt-1 text-sm">Review your items before proceeding to Cash on Delivery checkout.</p>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-8">
+            {/* Cart Items */}
+            <div className="lg:col-span-7 space-y-4">
+              {cart.map((item) => (
+                <div key={item.cartKey} className="bg-white p-4 sm:p-5 rounded-2xl border border-sand flex items-center gap-4 shadow-sm">
+                  <img src={item.image} alt={item.name} className="w-20 h-20 rounded-xl object-cover bg-beige flex-shrink-0" />
+                  <div className="flex-1 min-w-0">
+                    <h3 className="font-serif font-bold text-lg text-espresso truncate">{item.name}</h3>
+                    {item.variantName && (
+                      <p className="text-xs font-medium text-caramel">Option: {item.variantName}</p>
+                    )}
+                    <p className="text-xs text-cocoa mt-0.5">
+                      {item.price !== null && !item.requiresConfirmation
+                        ? `₹${item.price} ${item.unit}`
+                        : `Price to be confirmed (${item.unit})`}
+                    </p>
+                    {item.status === 'Preorder Only' && (
+                      <span className="inline-block mt-1 text-[11px] bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full font-medium">
+                        Preorder (24–48 hrs)
+                      </span>
+                    )}
+
+                    <div className="flex items-center justify-between mt-3">
+                      <div className="flex items-center border border-sand rounded-lg bg-cream">
+                        <button
+                          onClick={() => updateCartQty(item.cartKey, -1)}
+                          className="px-2.5 py-1 text-espresso font-bold hover:bg-beige rounded-l-lg"
+                        >
+                          −
+                        </button>
+                        <span className="px-3 text-sm font-semibold">{item.quantity}</span>
+                        <button
+                          onClick={() => updateCartQty(item.cartKey, 1)}
+                          className="px-2.5 py-1 text-espresso font-bold hover:bg-beige rounded-r-lg"
+                        >
+                          +
+                        </button>
+                      </div>
+
+                      <div className="flex items-center gap-4">
+                        <span className="font-bold text-espresso">
+                          {item.price !== null && !item.requiresConfirmation
+                            ? `₹${item.price * item.quantity}`
+                            : 'Quote'}
+                        </span>
+                        <button
+                          onClick={() => removeFromCart(item.cartKey)}
+                          className="text-rose-700 hover:text-rose-900 p-1"
+                          title="Remove item"
+                        >
+                          <Icon name="trash" className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Summary Panel */}
+            <div className="lg:col-span-5">
+              <div className="bg-beige rounded-3xl border border-sand p-6 space-y-4 sticky top-24">
+                <h2 className="font-serif text-xl font-bold text-espresso">Order Summary</h2>
+
+                <div className="space-y-2.5 text-sm border-b border-sand pb-4">
+                  <div className="flex justify-between text-cocoa">
+                    <span>Items Subtotal</span>
+                    <span className="font-semibold text-espresso">₹{cartSubtotal}</span>
+                  </div>
+                  <div className="flex justify-between text-cocoa">
+                    <span>Nashik Delivery Fee</span>
+                    <span className="font-semibold text-emerald-800">₹0 (Free)</span>
+                  </div>
+                  <div className="flex justify-between text-cocoa">
+                    <span>Platform / Hidden Charges</span>
+                    <span className="font-semibold text-espresso">₹0</span>
+                  </div>
+                </div>
+
+                <div className="flex justify-between items-baseline pt-1">
+                  <span className="font-serif text-lg font-bold text-espresso">Total Payable (COD)</span>
+                  <span className="font-serif text-2xl font-bold text-espresso">
+                    ₹{cartSubtotal}{hasUnpricedItems ? ' + Quote' : ''}
+                  </span>
+                </div>
+
+                {hasUnpricedItems && (
+                  <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-900">
+                    Your basket includes an item requiring price confirmation (such as Jeera Biscuits or custom filling). Sakshi will confirm the exact price on WhatsApp before baking.
+                  </div>
+                )}
+
+                {hasPreorderItems && (
+                  <div className="bg-cream border border-sand rounded-xl p-3 text-xs text-cocoa">
+                    <strong>Preorder Notice:</strong> Fresh preorders require 24–48 hours notice.
+                  </div>
+                )}
+
+                <button
+                  onClick={() => navigate('checkout')}
+                  className="w-full bg-espresso hover:bg-cocoa text-cream font-semibold py-3.5 rounded-xl text-sm transition-colors shadow-sm"
+                >
+                  Proceed to Checkout
+                </button>
+
+                <button
+                  onClick={() => navigate('shop')}
+                  className="w-full text-center text-xs font-semibold text-caramel hover:underline pt-1"
+                >
+                  ← Add More Bakery Items
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // --- 7. CHECKOUT PAGE (WITH ORDER REVIEW & COD ONLY) ---
+    function CheckoutPage({
+      cart,
+      cartSubtotal,
+      hasUnpricedItems,
+      hasPreorderItems,
+      orders,
+      setOrders,
+      setCart,
+      setLastSubmittedOrder,
+      navigate,
+      openWhatsAppChat
+    }) {
+      const [customerName, setCustomerName] = useState('');
+      const [mobileNumber, setMobileNumber] = useState('');
+      const [deliveryAddress, setDeliveryAddress] = useState('');
+      const [notes, setNotes] = useState('');
+      const [step, setStep] = useState('form'); // 'form' | 'review'
+      const [error, setError] = useState('');
+
+      if (cart.length === 0) {
+        navigate('cart');
+        return null;
+      }
+
+      const handleProceedToReview = (e) => {
+        e.preventDefault();
+        setError('');
+        const cleanPhone = mobileNumber.replace(/\D/g, '');
+        if (!customerName.trim()) {
+          setError('Please enter your full name.');
+          return;
+        }
+        if (cleanPhone.length < 10) {
+          setError('Please enter a valid 10-digit mobile number.');
+          return;
+        }
+        if (!deliveryAddress.trim() || deliveryAddress.trim().length < 8) {
+          setError('Please enter your complete delivery address in Nashik.');
+          return;
+        }
+        setStep('review');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      const buildWhatsAppOrderMessage = (orderObj) => {
+        const itemLines = orderObj.items
+          .map(
+            (it, idx) =>
+              `${idx + 1}. ${it.name}${it.variantName ? ` (${it.variantName})` : ''} × ${it.quantity} — ${
+                it.price !== null && !it.requiresConfirmation
+                  ? `₹${it.price * it.quantity}`
+                  : 'Price to be confirmed'
+              }`
+          )
+          .join('
+');
+
+        return [
+          `*NEW ORDER — THE GOLDEN CRUST*`,
+          `Order ID: #${orderObj.id}`,
+          ``,
+          `*Customer Details:*`,
+          `Name: ${orderObj.customerName}`,
+          `Mobile: ${orderObj.mobileNumber}`,
+          `Address: ${orderObj.deliveryAddress}`,
+          orderObj.notes ? `Notes: ${orderObj.notes}` : null,
+          ``,
+          `*Ordered Items:*`,
+          itemLines,
+          ``,
+          `Delivery Fee: ₹0 (Free across Nashik)`,
+          `*Total Payable (Cash on Delivery): ₹${orderObj.totalAmount}${orderObj.hasUnpricedItems ? ' + Quote confirmation' : ''}*`,
+          ``,
+          `Please confirm my order & delivery timing. Thank you!`
+        ]
+          .filter(Boolean)
+          .join('
+');
+      };
+
+      const handleConfirmOrder = () => {
+        const orderId = 'TGC-' + Math.floor(1000 + Math.random() * 9000);
+        const newOrder = {
+          id: orderId,
+          createdAt: new Date().toLocaleString('en-IN', {
+            dateStyle: 'medium',
+            timeStyle: 'short'
+          }),
+          customerName: customerName.trim(),
+          mobileNumber: mobileNumber.trim(),
+          deliveryAddress: deliveryAddress.trim(),
+          notes: notes.trim(),
+          items: cart,
+          totalAmount: cartSubtotal,
+          hasUnpricedItems,
+          paymentMethod: 'Cash on Delivery (COD)',
+          status: 'New Order'
+        };
+
+        setOrders([newOrder, ...orders]);
+        setLastSubmittedOrder(newOrder);
+        setCart([]);
+        navigate('order-success');
+      };
+
+      return (
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <h1 className="font-serif text-3xl sm:text-4xl font-bold text-espresso">
+            {step === 'form' ? 'Delivery & Checkout' : 'Review Your Order'}
+          </h1>
+          <p className="text-cocoa mt-1 text-sm">
+            Cash on Delivery (COD) only • ₹0 Delivery Fee across Nashik
+          </p>
+
+          {error && (
+            <div className="mt-4 bg-rose-50 border border-rose-200 text-rose-800 px-4 py-3 rounded-xl text-sm font-medium">
+              {error}
+            </div>
+          )}
+
+          {step === 'form' ? (
+            <form onSubmit={handleProceedToReview} className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+              <div className="lg:col-span-7 bg-white p-6 sm:p-8 rounded-3xl border border-sand space-y-5 shadow-sm">
+                <h2 className="font-serif text-xl font-bold text-espresso">Customer Delivery Details</h2>
+
+                <div>
+                  <label className="block text-sm font-semibold text-espresso mb-1">Full Name *</label>
+                  <input
+                    type="text"
+                    required
+                    value={customerName}
+                    onChange={(e) => setCustomerName(e.target.value)}
+                    placeholder="Enter your full name"
+                    className="w-full px-4 py-3 rounded-xl bg-cream border border-sand text-sm focus:outline-none focus:border-caramel"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-semibold text-espresso mb-1">Mobile Number (WhatsApp preferred) *</label>
+                  <input
+                    type="tel"
+                    required
+                    value={mobileNumber}
+                    onChange={(e) => setMobileNumber(e.target.value)}
+                    placeholder="e.g., 98230XXXXX"
+                    className="w-full px-4 py-3 rounded-xl bg-cream border border-sand text-sm focus:outline-none focus:border-caramel"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-semibold text-espresso mb-1">Complete Delivery Address in Nashik *</label>
+                  <textarea
+                    rows="3"
+                    required
+                    value={deliveryAddress}
+                    onChange={(e) => setDeliveryAddress(e.target.value)}
+                    placeholder="Flat/House No., Building Name, Street/Landmark, Area (e.g., Gangapur Road, Nashik)"
+                    className="w-full px-4 py-3 rounded-xl bg-cream border border-sand text-sm focus:outline-none focus:border-caramel"
+                  ></textarea>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-semibold text-espresso mb-1">Optional Note (e.g., preferred delivery day)</label>
+                  <input
+                    type="text"
+                    value={notes}
+                    onChange={(e) => setNotes(e.target.value)}
+                    placeholder="Any special note for Sakshi..."
+                    className="w-full px-4 py-3 rounded-xl bg-cream border border-sand text-sm focus:outline-none focus:border-caramel"
+                  />
+                </div>
+
+                <div className="bg-beige p-4 rounded-2xl border border-sand">
+                  <p className="text-sm font-bold text-espresso">Payment Method: Cash on Delivery (COD)</p>
+                  <p className="text-xs text-cocoa mt-1">
+                    Pay in cash when your freshly baked order arrives. No advance online payment required.
+                  </p>
+                </div>
+
+                <button
+                  type="submit"
+                  className="w-full bg-espresso hover:bg-cocoa text-cream font-semibold py-3.5 rounded-xl text-sm transition-colors"
+                >
+                  Review Order Before Submitting →
+                </button>
+              </div>
+
+              {/* Compact Cart Preview */}
+              <div className="lg:col-span-5">
+                <div className="bg-beige rounded-3xl border border-sand p-6 space-y-4">
+                  <h3 className="font-serif text-lg font-bold text-espresso">Selected Products ({cart.length})</h3>
+                  <div className="space-y-2.5 max-h-64 overflow-y-auto pr-1">
+                    {cart.map((item) => (
+                      <div key={item.cartKey} className="flex justify-between text-sm">
+                        <span className="text-espresso">
+                          {item.name} {item.variantName ? `(${item.variantName})` : ''} × <strong>{item.quantity}</strong>
+                        </span>
+                        <span className="font-semibold text-espresso">
+                          {item.price !== null && !item.requiresConfirmation ? `₹${item.price * item.quantity}` : 'Confirm'}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="border-t border-sand pt-3 space-y-1.5 text-sm">
+                    <div className="flex justify-between text-cocoa">
+                      <span>Delivery Fee</span>
+                      <span className="text-emerald-800 font-semibold">₹0</span>
+                    </div>
+                    <div className="flex justify-between font-bold text-base text-espresso pt-1">
+                      <span>Total (COD)</span>
+                      <span>₹{cartSubtotal}{hasUnpricedItems ? ' + Quote' : ''}</span>
+                    </div>
+                  </div>
+                  <p className="text-xs text-cocoa leading-relaxed">
+                    • Fresh preorders require 24–48 hours.<br />
+                    • Delivery timing varies according to your Nashik location.
+                  </p>
+                </div>
+              </div>
+            </form>
+          ) : (
+            /* STEP 2: ORDER REVIEW BEFORE SUBMITTING */
+            <div className="mt-8 bg-white rounded-3xl border border-sand p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="flex items-center justify-between border-b border-sand pb-4">
+                <h2 className="font-serif text-2xl font-bold text-espresso">Please Confirm Your Details</h2>
+                <button
+                  onClick={() => setStep('form')}
+                  className="text-sm font-semibold text-caramel hover:underline"
+                >
+                  ← Edit Details
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+                <div className="bg-cream p-4 rounded-2xl border border-sand space-y-1.5">
+                  <p className="text-xs uppercase tracking-wider text-cocoa font-bold">Deliver To</p>
+                  <p className="font-bold text-espresso text-base">{customerName}</p>
+                  <p className="text-espresso">Mobile: {mobileNumber}</p>
+                  <p className="text-cocoa">{deliveryAddress}</p>
+                  {notes && <p className="text-xs text-caramel pt-1">Note: {notes}</p>}
+                </div>
+
+                <div className="bg-cream p-4 rounded-2xl border border-sand space-y-1.5">
+                  <p className="text-xs uppercase tracking-wider text-cocoa font-bold">Payment & Delivery Terms</p>
+                  <p className="font-bold text-espresso">Cash on Delivery (COD)</p>
+                  <p className="text-cocoa">Delivery Charges: <strong>₹0</strong> | Platform Fees: <strong>₹0</strong></p>
+                  <p className="text-xs text-cocoa pt-1">
+                    {hasPreorderItems
+                      ? 'Includes Preorder items (24–48 hrs preparation). '
+                      : 'Fresh preorders require 24–48 hours. '}
+                    Delivery timing depends on your Nashik location.
+                  </p>
+                </div>
+              </div>
+
+              <div>
+                <h3 className="font-serif font-bold text-lg text-espresso mb-3">Ordered Items</h3>
+                <div className="border border-sand rounded-2xl overflow-hidden">
+                  <table className="w-full text-sm text-left">
+                    <thead className="bg-beige text-espresso">
+                      <tr>
+                        <th className="py-3 px-4">Item</th>
+                        <th className="py-3 px-4 text-center">Qty</th>
+                        <th className="py-3 px-4 text-right">Amount</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-sand">
+                      {cart.map((item) => (
+                        <tr key={item.cartKey}>
+                          <td className="py-3 px-4">
+                            <span className="font-medium text-espresso">{item.name}</span>
+                            {item.variantName && <span className="text-xs text-caramel block">{item.variantName}</span>}
+                          </td>
+                          <td className="py-3 px-4 text-center font-semibold">{item.quantity}</td>
+                          <td className="py-3 px-4 text-right font-semibold">
+                            {item.price !== null && !item.requiresConfirmation
+                              ? `₹${item.price * item.quantity}`
+                              : 'Confirm Price'}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                    <tfoot className="bg-cream font-bold text-espresso">
+                      <tr>
+                        <td colSpan="2" className="py-3.5 px-4 text-right">Total Payable on Delivery:</td>
+                        <td className="py-3.5 px-4 text-right text-lg">
+                          ₹{cartSubtotal}{hasUnpricedItems ? ' + Quote' : ''}
+                        </td>
+                      </tr>
+                    </tfoot>
+                  </table>
+                </div>
+              </div>
+
+              <div className="flex flex-col sm:flex-row gap-3 pt-2">
+                <button
+                  onClick={handleConfirmOrder}
+                  className="flex-1 bg-espresso hover:bg-cocoa text-cream font-semibold py-4 px-6 rounded-xl text-base shadow-md transition-colors"
+                >
+                  Place Order (Cash on Delivery)
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    // --- 8. ORDER SUCCESS & WHATSAPP HANDOFF PAGE ---
+    function OrderSuccessPage({ order, navigate, openWhatsAppChat }) {
+      if (!order) {
+        navigate('home');
+        return null;
+      }
+
+      const sendOrderOnWhatsApp = () => {
+        const itemLines = order.items
+          .map(
+            (it, idx) =>
+              `${idx + 1}. ${it.name}${it.variantName ? ` (${it.variantName})` : ''} × ${it.quantity} — ${
+                it.price !== null && !it.requiresConfirmation
+                  ? `₹${it.price * it.quantity}`
+                  : 'Price to be confirmed'
+              }`
+          )
+          .join('
+');
+
+        const msg = [
+          `*NEW ORDER — THE GOLDEN CRUST*`,
+          `Order ID: #${order.id}`,
+          ``,
+          `*Customer Details:*`,
+          `Name: ${order.customerName}`,
+          `Mobile: ${order.mobileNumber}`,
+          `Address: ${order.deliveryAddress}`,
+          order.notes ? `Notes: ${order.notes}` : null,
+          ``,
+          `*Ordered Items:*`,
+          itemLines,
+          ``,
+          `Delivery Fee: ₹0 (Free across Nashik)`,
+          `*Total Payable (COD): ₹${order.totalAmount}${order.hasUnpricedItems ? ' + Quote confirmation' : ''}*`,
+          ``,
+          `Please confirm my order & delivery timing. Thank you!`
+        ]
+          .filter(Boolean)
+          .join('
+');
+
+        openWhatsAppChat(msg);
+      };
+
+      return (
+        <div className="max-w-2xl mx-auto px-4 py-14 text-center">
+          <div className="bg-white rounded-3xl border border-sand p-8 sm:p-10 shadow-sm space-y-6">
+            <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center mx-auto">
+              <Icon name="check" className="w-8 h-8" />
+            </div>
+
+            <div>
+              <span className="text-xs uppercase tracking-widest text-caramel font-bold">Order Recorded</span>
+              <h1 className="font-serif text-3xl font-bold text-espresso mt-1">Thank You, {order.customerName}!</h1>
+              <p className="text-sm text-cocoa mt-2">
+                Your Order ID is <strong className="text-espresso">#{order.id}</strong>. Tap below to send your complete order summary to Sakshi on WhatsApp so she can confirm your bake and delivery timing.
+              </p>
+            </div>
+
+            {/* Primary WhatsApp Notification CTA */}
+            <button
+              onClick={sendOrderOnWhatsApp}
+              className="w-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold py-4 px-6 rounded-2xl text-base shadow-md flex items-center justify-center gap-3 transition-transform hover:scale-[1.01]"
+            >
+              <Icon name="whatsapp" className="w-6 h-6" />
+              Send Order on WhatsApp to Sakshi
+            </button>
+
+            <div className="bg-beige rounded-2xl border border-sand p-5 text-left text-sm space-y-2">
+              <p className="font-serif font-bold text-espresso text-base">Order Summary (#{order.id})</p>
+              <p className="text-cocoa"><strong>Address:</strong> {order.deliveryAddress}</p>
+              <p className="text-cocoa"><strong>Payment:</strong> Cash on Delivery (₹{order.totalAmount}{order.hasUnpricedItems ? ' + Quote' : ''})</p>
+              <ul className="pt-2 border-t border-sand space-y-1 text-xs text-espresso">
+                {order.items.map((it, i) => (
+                  <li key={i} className="flex justify-between">
+                    <span>{it.name} {it.variantName ? `(${it.variantName})` : ''} × {it.quantity}</span>
+                    <span className="font-semibold">
+                      {it.price !== null && !it.requiresConfirmation ? `₹${it.price * it.quantity}` : 'Confirm'}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <button
+              onClick={() => navigate('home')}
+              className="text-sm font-semibold text-caramel hover:underline"
+            >
+              ← Return to The Golden Crust Home
+            </button>
+          </div>
+        </div>
+      );
+    }
+
+    // --- 9. PRIVATE MOBILE-FRIENDLY OWNER ADMIN DASHBOARD ---
+    function AdminDashboard({
+      isAuthenticated,
+      setIsAuthenticated,
+      adminPassword,
+      setAdminPassword,
+      products,
+      setProducts,
+      orders,
+      setOrders,
+      customLogo,
+      setCustomLogo,
+      showToast,
+      openWhatsAppChat
+    }) {
+      const [passwordInput, setPasswordInput] = useState('');
+      const [loginError, setLoginError] = useState('');
+      const [activeTab, setActiveTab] = useState('orders'); // 'orders' | 'products' | 'settings'
+
+      // Product Add/Edit Modal State
+      const [editingProduct, setEditingProduct] = useState(null);
+      const [newPw, setNewPw] = useState('');
+
+      const handleLogin = (e) => {
+        e.preventDefault();
+        if (passwordInput === adminPassword) {
+          setIsAuthenticated(true);
+          setLoginError('');
+          setPasswordInput('');
+        } else {
+          setLoginError('Incorrect owner password. Please try again.');
+        }
+      };
+
+      if (!isAuthenticated) {
+        return (
+          <div className="max-w-md mx-auto px-4 py-16">
+            <div className="bg-white rounded-3xl border border-sand p-8 shadow-sm space-y-6">
+              <div className="text-center">
+                <div className="w-12 h-12 rounded-full bg-espresso text-gold flex items-center justify-center mx-auto">
+                  <Icon name="lock" className="w-6 h-6" />
+                </div>
+                <h1 className="font-serif text-2xl font-bold text-espresso mt-4">Owner Admin Login</h1>
+                <p className="text-xs text-cocoa mt-1">Private dashboard for Sakshi — The Golden Crust</p>
+              </div>
+
+              {loginError && (
+                <div className="bg-rose-50 border border-rose-200 text-rose-800 text-xs p-3 rounded-xl text-center">
+                  {loginError}
+                </div>
+              )}
+
+              <form onSubmit={handleLogin} className="space-y-4">
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-cocoa mb-1">
+                    Admin Password
+                  </label>
+                  <input
+                    type="password"
+                    required
+                    value={passwordInput}
+                    onChange={(e) => setPasswordInput(e.target.value)}
+                    placeholder="Enter owner password"
+                    className="w-full px-4 py-3 rounded-xl bg-cream border border-sand text-sm focus:outline-none focus:border-caramel"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  className="w-full bg-espresso hover:bg-cocoa text-cream font-semibold py-3.5 rounded-xl text-sm transition-colors"
+                >
+                  Unlock Dashboard
+                </button>
+              </form>
+            </div>
+          </div>
+        );
+      }
+
+      // Order Status Update
+      const updateOrderStatus = (orderId, newStatus) => {
+        setOrders((prev) =>
+          prev.map((o) => (o.id === orderId ? { ...o, status: newStatus } : o))
+        );
+        showToast(`Order #${orderId} marked as ${newStatus}`);
+      };
+
+      // Quick Status Toggle on Product
+      const updateProductStatus = (productId, newStatus) => {
+        setProducts((prev) =>
+          prev.map((p) => (p.id === productId ? { ...p, status: newStatus } : p))
+        );
+        showToast(`Product status updated to ${newStatus}`);
+      };
+
+      const deleteProduct = (productId) => {
+        if (window.confirm('Delete this product from the bakery menu?')) {
+          setProducts((prev) => prev.filter((p) => p.id !== productId));
+          showToast('Product deleted');
+        }
+      };
+
+      // Logo Upload Handler
+      const handleLogoUpload = (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          setCustomLogo(reader.result);
+          showToast('Bakery logo updated across website!');
+        };
+        reader.readAsDataURL(file);
+      };
+
+      return (
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+          {/* Header */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-espresso text-cream p-6 rounded-3xl">
+            <div>
+              <span className="text-xs uppercase tracking-widest text-gold font-bold">Private Owner Portal</span>
+              <h1 className="font-serif text-2xl sm:text-3xl font-bold mt-1">Sakshi's Bakery Dashboard</h1>
+              <p className="text-xs text-cream/75 mt-1">Manage menu availability, prices, variants, logo, and customer orders.</p>
+            </div>
+            <button
+              onClick={() => setIsAuthenticated(false)}
+              className="self-start sm:self-center px-4 py-2 rounded-full bg-cream/15 hover:bg-cream/25 text-xs font-semibold"
+            >
+              Lock & Logout
+            </button>
+          </div>
+
+          {/* Mobile-Friendly Tabs */}
+          <div className="flex gap-2 mt-6 overflow-x-auto pb-1">
+            {[
+              { id: 'orders', label: `Incoming Orders (${orders.length})` },
+              { id: 'products', label: `Menu & Availability (${products.length})` },
+              { id: 'settings', label: 'Logo & Password' }
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id)}
+                className={`px-5 py-3 rounded-full text-sm font-semibold whitespace-nowrap transition-colors ${
+                  activeTab === tab.id
+                    ? 'bg-caramel text-white shadow-sm'
+                    : 'bg-beige text-espresso border border-sand hover:bg-sand/60'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+
+          {/* TAB 1: ORDERS */}
+          {activeTab === 'orders' && (
+            <div className="mt-6 space-y-4">
+              {orders.length === 0 ? (
+                <div className="bg-white rounded-3xl border border-sand p-10 text-center">
+                  <p className="font-serif text-xl text-espresso">No online orders recorded on this device yet.</p>
+                  <p className="text-xs text-cocoa mt-2 max-w-md mx-auto">
+                    Note: Because this website operates at ₹0 cost without a paid cloud server, customers also send their complete orders directly to your WhatsApp (+91 {DISPLAY_PHONE}).
+                  </p>
+                </div>
+              ) : (
+                orders.map((order) => (
+                  <div key={order.id} className="bg-white rounded-2xl border border-sand p-5 sm:p-6 shadow-sm space-y-4">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-sand pb-3">
+                      <div>
+                        <div className="flex items-center gap-2.5">
+                          <span className="font-serif font-bold text-lg text-espresso">#{order.id}</span>
+                          <span className="text-xs text-cocoa">{order.createdAt}</span>
+                        </div>
+                        <p className="font-bold text-espresso text-base mt-1">
+                          {order.customerName} • <a href={`tel:${order.mobileNumber}`} className="text-caramel underline">{order.mobileNumber}</a>
+                        </p>
+                        <p className="text-xs sm:text-sm text-cocoa mt-0.5">{order.deliveryAddress}</p>
+                        {order.notes && <p className="text-xs text-caramel mt-1">Customer Note: {order.notes}</p>}
+                      </div>
+
+                      <div className="flex flex-col sm:items-end gap-2">
+                        <label className="text-[11px] uppercase tracking-wider font-bold text-cocoa">Order Status</label>
+                        <select
+                          value={order.status}
+                          onChange={(e) => updateOrderStatus(order.id, e.target.value)}
+                          className="px-3.5 py-2 rounded-xl bg-beige border border-sand text-sm font-semibold text-espresso"
+                        >
+                          {ORDER_STATUSES.map((st) => (
+                            <option key={st} value={st}>{st}</option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
+
+                    <div className="bg-cream rounded-xl p-3.5 space-y-1.5 text-sm">
+                      {order.items.map((it, idx) => (
+                        <div key={idx} className="flex justify-between">
+                          <span>
+                            {it.name} {it.variantName ? `(${it.variantName})` : ''} × <strong>{it.quantity}</strong>
+                          </span>
+                          <span className="font-semibold">
+                            {it.price !== null && !it.requiresConfirmation ? `₹${it.price * it.quantity}` : 'Confirm Price'}
+                          </span>
+                        </div>
+                      ))}
+                      <div className="border-t border-sand pt-2 mt-2 flex justify-between font-bold text-espresso">
+                        <span>Total COD Amount</span>
+                        <span>₹{order.totalAmount}{order.hasUnpricedItems ? ' + Quote' : ''}</span>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap gap-2">
+                      <button
+                        onClick={() => {
+                          const cleanCustPhone = order.mobileNumber.replace(/\D/g, '');
+                          const fullCustPhone = cleanCustPhone.length === 10 ? `91${cleanCustPhone}` : cleanCustPhone;
+                          const msg = encodeURIComponent(
+                            `Hello ${order.customerName}! Your order #${order.id} from The Golden Crust is currently: *${order.status}*. Thank you for ordering!`
+                          );
+                          window.open(`https://wa.me/${fullCustPhone}?text=${msg}`, '_blank');
+                        }}
+                        className="px-4 py-2 rounded-xl bg-[#25D366] text-white text-xs font-semibold inline-flex items-center gap-1.5"
+                      >
+                        <Icon name="whatsapp" className="w-4 h-4" />
+                        Update Customer on WhatsApp
+                      </button>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+          )}
+
+          {/* TAB 2: PRODUCTS & AVAILABILITY */}
+          {activeTab === 'products' && (
+            <div className="mt-6 space-y-5">
+              <div className="flex items-center justify-between">
+                <h2 className="font-serif text-xl font-bold text-espresso">Manage Products, Prices & Stock</h2>
+                <button
+                  onClick={() =>
+                    setEditingProduct({
+                      id: 'prod-' + Date.now(),
+                      name: '',
+                      category: 'Buns and Bread',
+                      price: 70,
+                      unit: 'per piece',
+                      status: 'Available',
+                      featured: false,
+                      description: '',
+                      image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80',
+                      variants: [],
+                      variantLabel: 'Option',
+                      isNew: true
+                    })
+                  }
+                  className="bg-espresso hover:bg-cocoa text-cream px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5"
+                >
+                  <Icon name="plus" className="w-4 h-4" />
+                  Add New Product
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {products.map((product) => (
+                  <div key={product.id} className="bg-white rounded-2xl border border-sand p-4 flex gap-4 items-start shadow-sm">
+                    <img src={product.image} alt={product.name} className="w-20 h-20 rounded-xl object-cover bg-beige flex-shrink-0" />
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-start justify-between gap-2">
+                        <h3 className="font-serif font-bold text-base text-espresso truncate">{product.name}</h3>
+                        <span className="font-bold text-sm text-caramel whitespace-nowrap">
+                          {product.price !== null ? `₹${product.price}` : 'Quote'}
+                        </span>
+                      </div>
+                      <p className="text-xs text-cocoa">{product.category} • {product.unit}</p>
+
+                      {/* Quick Availability Selector */}
+                      <div className="mt-3 flex flex-wrap items-center gap-2">
+                        <select
+                          value={product.status}
+                          onChange={(e) => updateProductStatus(product.id, e.target.value)}
+                          className="text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-sand bg-cream text-espresso"
+                        >
+                          <option value="Available">Available</option>
+                          <option value="Sold Out">Sold Out</option>
+                          <option value="Preorder Only">Preorder Only</option>
+                        </select>
+
+                        <button
+                          onClick={() => setEditingProduct({ ...product, isNew: false })}
+                          className="px-3 py-1.5 rounded-lg bg-beige hover:bg-sand text-espresso text-xs font-semibold inline-flex items-center gap-1"
+                        >
+                          <Icon name="edit" className="w-3.5 h-3.5" />
+                          Edit
+                        </button>
+
+                        <button
+                          onClick={() => deleteProduct(product.id)}
+                          className="p-1.5 rounded-lg text-rose-700 hover:bg-rose-50"
+                          title="Delete product"
+                        >
+                          <Icon name="trash" className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* TAB 3: SETTINGS (LOGO UPLOAD & PASSWORD) */}
+          {activeTab === 'settings' && (
+            <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+              {/* Upload Existing Business Logo */}
+              <div className="bg-white rounded-3xl border border-sand p-6 space-y-4">
+                <h2 className="font-serif text-xl font-bold text-espresso">The Golden Crust Logo</h2>
+                <p className="text-xs text-cocoa leading-relaxed">
+                  Upload your existing logo from your phone or computer. It will automatically appear in the header, hero badge, and footer.
+                </p>
+                <div className="flex items-center gap-4">
+                  <BakeryLogo customLogo={customLogo} size="lg" />
+                  <div className="space-y-2">
+                    <label className="inline-block cursor-pointer bg-espresso hover:bg-cocoa text-cream text-xs font-semibold px-4 py-2.5 rounded-full">
+                      Upload Logo Image
+                      <input type="file" accept="image/*" onChange={handleLogoUpload} className="hidden" />
+                    </label>
+                    {customLogo && (
+                      <button
+                        onClick={() => { setCustomLogo(''); showToast('Reverted to default bakery emblem'); }}
+                        className="block text-xs text-rose-700 hover:underline"
+                      >
+                        Remove uploaded logo
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              {/* Change Admin Password */}
+              <div className="bg-white rounded-3xl border border-sand p-6 space-y-4">
+                <h2 className="font-serif text-xl font-bold text-espresso">Change Owner Password</h2>
+                <p className="text-xs text-cocoa">Update the password used to unlock this Admin Dashboard.</p>
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    if (newPw.trim().length < 4) {
+                      showToast('Password must be at least 4 characters');
+                      return;
+                    }
+                    setAdminPassword(newPw.trim());
+                    setNewPw('');
+                    showToast('Admin password updated!');
+                  }}
+                  className="space-y-3"
+                >
+                  <input
+                    type="text"
+                    value={newPw}
+                    onChange={(e) => setNewPw(e.target.value)}
+                    placeholder="Enter new password"
+                    className="w-full px-4 py-2.5 rounded-xl bg-cream border border-sand text-sm"
+                  />
+                  <button
+                    type="submit"
+                    className="bg-espresso hover:bg-cocoa text-cream text-xs font-semibold px-5 py-2.5 rounded-full"
+                  >
+                    Save New Password
+                  </button>
+                </form>
+              </div>
+            </div>
+          )}
+
+          {/* PRODUCT ADD / EDIT MODAL */}
+          {editingProduct && (
+            <ProductEditorModal
+              product={editingProduct}
+              onClose={() => setEditingProduct(null)}
+              onSave={(savedProd) => {
+                if (savedProd.isNew) {
+                  const { isNew, ...cleanProd } = savedProd;
+                  setProducts([cleanProd, ...products]);
+                  showToast(`Added ${cleanProd.name} to menu!`);
+                } else {
+                  const { isNew, ...cleanProd } = savedProd;
+                  setProducts(products.map((p) => (p.id === cleanProd.id ? cleanProd : p)));
+                  showToast(`Saved changes to ${cleanProd.name}`);
+                }
+                setEditingProduct(null);
+              }}
+            />
+          )}
+        </div>
+      );
+    }
+
+    // --- PRODUCT EDITOR MODAL (SUPPORTS VARIANTS/FILLINGS & PHOTO UPLOAD) ---
+    function ProductEditorModal({ product, onClose, onSave }) {
+      const [form, setForm] = useState({
+        ...product,
+        priceInput: product.price !== null && product.price !== undefined ? String(product.price) : '',
+        variants: product.variants || []
+      });
+
+      const handlePhotoUpload = (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          setForm({ ...form, image: reader.result });
+        };
+        reader.readAsDataURL(file);
+      };
+
+      const addVariant = () => {
+        setForm({
+          ...form,
+          variants: [
+            ...form.variants,
+            { name: '', price: null, requiresConfirmation: true }
+          ]
+        });
+      };
+
+      const updateVariant = (idx, field, val) => {
+        const next = [...form.variants];
+        next[idx] = { ...next[idx], [field]: val };
+        setForm({ ...form, variants: next });
+      };
+
+      const removeVariant = (idx) => {
+        setForm({
+          ...form,
+          variants: form.variants.filter((_, i) => i !== idx)
+        });
+      };
+
+      const handleSubmit = (e) => {
+        e.preventDefault();
+        const parsedPrice = form.priceInput.trim() === '' ? null : Number(form.priceInput);
+        const cleanVariants = form.variants
+          .filter((v) => v.name.trim() !== '')
+          .map((v) => ({
+            name: v.name.trim(),
+            price: v.price === '' || v.price === null || isNaN(Number(v.price)) ? null : Number(v.price),
+            requiresConfirmation: v.price === '' || v.price === null || isNaN(Number(v.price))
+          }));
+
+        onSave({
+          ...form,
+          price: isNaN(parsedPrice) ? null : parsedPrice,
+          variants: cleanVariants
+        });
+      };
+
+      return (
+        <div className="fixed inset-0 z-50 bg-espresso/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+          <div className="bg-cream rounded-3xl border border-sand max-w-lg w-full p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-sand pb-3">
+              <h3 className="font-serif text-xl font-bold text-espresso">
+                {form.isNew ? 'Add New Bakery Product' : `Edit ${form.name}`}
+              </h3>
+              <button onClick={onClose} className="p-1 text-cocoa hover:text-espresso">
+                <Icon name="close" className="w-5 h-5" />
+              </button>
+            </div>
+
+            <form onSubmit={handleSubmit} className="mt-4 space-y-4 text-sm">
+              <div>
+                <label className="block font-semibold text-espresso mb-1">Product Name *</label>
+                <input
+                  type="text"
+                  required
+                  value={form.name}
+                  onChange={(e) => setForm({ ...form, name: e.target.value })}
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sand"
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block font-semibold text-espresso mb-1">Category</label>
+                  <select
+                    value={form.category}
+                    onChange={(e) => setForm({ ...form, category: e.target.value })}
+                    className="w-full px-3 py-2.5 rounded-xl bg-white border border-sand"
+                  >
+                    <option value="Buns and Bread">Buns and Bread</option>
+                    <option value="Cakes and Bakery Snacks">Cakes and Bakery Snacks</option>
+                    <option value="Cookies, Biscuits and Toast">Cookies, Biscuits and Toast</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block font-semibold text-espresso mb-1">Availability</label>
+                  <select
+                    value={form.status}
+                    onChange={(e) => setForm({ ...form, status: e.target.value })}
+                    className="w-full px-3 py-2.5 rounded-xl bg-white border border-sand"
+                  >
+                    <option value="Available">Available</option>
+                    <option value="Sold Out">Sold Out</option>
+                    <option value="Preorder Only">Preorder Only</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block font-semibold text-espresso mb-1">Price in ₹ (Leave blank for Quote)</label>
+                  <input
+                    type="number"
+                    min="0"
+                    value={form.priceInput}
+                    onChange={(e) => setForm({ ...form, priceInput: e.target.value })}
+                    placeholder="e.g., 70"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sand"
+                  />
+                </div>
+
+                <div>
+                  <label className="block font-semibold text-espresso mb-1">Unit *</label>
+                  <input
+                    type="text"
+                    required
+                    value={form.unit}
+                    onChange={(e) => setForm({ ...form, unit: e.target.value })}
+                    placeholder="e.g., per piece or per 250 g"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sand"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block font-semibold text-espresso mb-1">Description *</label>
+                <textarea
+                  rows="3"
+                  required
+                  value={form.description}
+                  onChange={(e) => setForm({ ...form, description: e.target.value })}
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sand"
+                ></textarea>
+              </div>
+
+              {/* Photo Upload or URL */}
+              <div className="bg-beige p-3.5 rounded-2xl border border-sand space-y-2">
+                <label className="block font-semibold text-espresso text-xs">Product Photograph</label>
+                <div className="flex items-center gap-3">
+                  <img src={form.image} alt="Preview" className="w-14 h-14 rounded-lg object-cover bg-white" />
+                  <label className="cursor-pointer bg-espresso text-cream text-xs font-semibold px-3.5 py-2 rounded-full">
+                    Upload Photo from Phone
+                    <input type="file" accept="image/*" onChange={handlePhotoUpload} className="hidden" />
+                  </label>
+                </div>
+              </div>
+
+              {/* Variants / Puff Fillings Management */}
+              <div className="bg-beige p-3.5 rounded-2xl border border-sand space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <label className="font-semibold text-espresso text-xs">Variants / Fillings (Optional)</label>
+                  <button
+                    type="button"
+                    onClick={addVariant}
+                    className="text-xs font-semibold text-caramel hover:underline"
+                  >
+                    + Add Option
+                  </button>
+                </div>
+
+                {form.variants.length > 0 && (
+                  <input
+                    type="text"
+                    value={form.variantLabel || ''}
+                    onChange={(e) => setForm({ ...form, variantLabel: e.target.value })}
+                    placeholder="Option label (e.g., Filling Option)"
+                    className="w-full px-3 py-1.5 rounded-lg bg-white border border-sand text-xs"
+                  />
+                )}
+
+                {form.variants.map((v, idx) => (
+                  <div key={idx} className="flex items-center gap-2">
+                    <input
+                      type="text"
+                      value={v.name}
+                      onChange={(e) => updateVariant(idx, 'name', e.target.value)}
+                      placeholder="Option name (e.g., Paneer Filling)"
+                      className="flex-1 px-2.5 py-1.5 rounded-lg bg-white border border-sand text-xs"
+                    />
+                    <input
+                      type="number"
+                      value={v.price ?? ''}
+                      onChange={(e) => updateVariant(idx, 'price', e.target.value)}
+                      placeholder="₹ (blank=confirm)"
+                      className="w-28 px-2.5 py-1.5 rounded-lg bg-white border border-sand text-xs"
+                    />
+                    <button type="button" onClick={() => removeVariant(idx)} className="text-rose-700 p-1">
+                      <Icon name="trash" className="w-4 h-4" />
+                    </button>
+                  </div>
+                ))}
+              </div>
+
+              <label className="flex items-center gap-2 text-xs font-semibold text-espresso cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={!!form.featured}
+                  onChange={(e) => setForm({ ...form, featured: e.target.checked })}
+                  className="rounded border-sand"
+                />
+                Feature this product on the Homepage
+              </label>
+
+              <div className="flex gap-3 pt-2">
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="flex-1 py-3 rounded-xl border border-sand bg-white text-espresso font-semibold"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="flex-1 py-3 rounded-xl bg-espresso hover:bg-cocoa text-cream font-semibold"
+                >
+                  Save Product
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
